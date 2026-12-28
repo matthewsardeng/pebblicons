@@ -1,9 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
-    <img src="./assets/banner-light.svg" width="100%" alt="Pebblicons: 4-style rounded superellipse and ink-trap icon system, foundry studio, and CLI" />
-  </picture>
+  <img src="./assets/banner.png" width="100%" alt="Pebblicons: One icon system in four synchronized styles" />
 </p>
 
 <p align="center">
