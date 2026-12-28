@@ -15,9 +15,7 @@ Pebblicons is an open-source library of **1,150+ rounded icons** where every ico
 
 ## Preview
 
-![Six synchronized Pebblicons styles, vibrant colour icons, and dark-mode brand marks](./assets/showcase-styles.png)
-
-![Pebblicons browser catalog for searching, comparing, and exporting 1,152 rounded icons](./assets/showcase-foundry.png)
+https://github.com/user-attachments/assets/db71c506-7ef1-4424-8b81-52f299b8ee67
 
 See the [Visual Storyboard (v0.2)](./docs/storyboard/STORYBOARD.md) for all 5 high-DPI interface frames and the `v0.1` vs `v0.2` comparison.
 
