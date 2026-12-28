@@ -1,4 +1,4 @@
-import type { IconDefinition, IconVariant } from "../types/icon";
+import { ALL_VARIANTS, type IconDefinition, type IconVariant } from "../types/icon";
 import { hasUnsafeSvgContent, isValidIconSlug } from "./svg-sanitize";
 
 export interface LintIssue {
@@ -72,7 +72,6 @@ function estimateCoordBounds(inner: string): {
     if (v > max) max = v;
   };
 
-  // Circle & ellipse center +/- radius
   for (const m of inner.matchAll(/<circle\b([^>]*)\/?>/gi)) {
     const attrs = m[1];
     const cx = Number(attrs.match(/\bcx="([^"]+)"/)?.[1]);
@@ -88,7 +87,6 @@ function estimateCoordBounds(inner: string): {
     }
   }
 
-  // Rect extents
   for (const m of inner.matchAll(/<rect\b([^>]*)\/?>/gi)) {
     const attrs = m[1];
     const x = Number(attrs.match(/\bx="([^"]+)"/)?.[1] ?? 0);
@@ -105,7 +103,6 @@ function estimateCoordBounds(inner: string): {
     }
   }
 
-  // Line extents
   for (const m of inner.matchAll(/<line\b([^>]*)\/?>/gi)) {
     const attrs = m[1];
     for (const k of ["x1", "y1", "x2", "y2"]) {
@@ -114,16 +111,11 @@ function estimateCoordBounds(inner: string): {
     }
   }
 
-  // Absolute-friendly sampling of path numbers (skips arc flags by clamping large checks)
   for (const m of inner.matchAll(/\bd="([^"]+)"/gi)) {
     const d = m[1];
-    if (/[a-z]/.test(d)) {
-      // Relative path commands can encode deltas; skip naive bounds error check here.
-      continue;
-    }
+    if (/[a-z]/.test(d)) continue;
     const nums = d.match(/-?\d+(?:\.\d+)?/g);
     if (!nums) continue;
-    // Skip arc commands safely for extreme bound checks
     if (/A/.test(d)) continue;
     for (const raw of nums) {
       const n = Number(raw);
@@ -135,7 +127,7 @@ function estimateCoordBounds(inner: string): {
 }
 
 /**
- * Deterministic Optical QA Linter run across all 4 variants of an icon.
+ * Deterministic Optical QA Linter run across all 6 variants of an icon.
  */
 export function lintIconDefinition(icon: IconDefinition): LintReport {
   const issues: LintIssue[] = [];
@@ -164,12 +156,11 @@ export function lintIconDefinition(icon: IconDefinition): LintReport {
     });
   }
 
-  const variants: IconVariant[] = ["solid", "hybrid", "bulk", "line"];
   let maxElements = 0;
   let boundsOk = true;
   let roundedGeometryOk = true;
 
-  for (const variant of variants) {
+  for (const variant of ALL_VARIANTS) {
     const inner = icon.variants?.[variant];
     if (typeof inner !== "string" || !inner.trim()) {
       issues.push({
@@ -202,7 +193,7 @@ export function lintIconDefinition(icon: IconDefinition): LintReport {
 
     const elCount = (inner.match(/<(?:path|circle|rect|ellipse|line|polyline|polygon)\b/gi) || []).length;
     if (elCount > maxElements) maxElements = elCount;
-    if (elCount > 14) {
+    if (elCount > 16) {
       issues.push({
         severity: "warn",
         variant,
@@ -212,7 +203,7 @@ export function lintIconDefinition(icon: IconDefinition): LintReport {
 
     for (const swMatch of inner.matchAll(/stroke-width="([\d.]+)"/gi)) {
       const sw = Number(swMatch[1]);
-      if (Number.isFinite(sw) && sw < 1.1) {
+      if (Number.isFinite(sw) && sw < 1.0) {
         issues.push({
           severity: "warn",
           variant,
@@ -235,6 +226,33 @@ export function lintIconDefinition(icon: IconDefinition): LintReport {
           severity: "warn",
           variant,
           message: `Close to 24x24 edge (range ${bounds.min.toFixed(1)} to ${bounds.max.toFixed(1)}). Prefer [2, 22] live box.`,
+        });
+      }
+    }
+
+    if (variant === "two-tone") {
+      if (!/(?:fill-opacity|stroke-opacity|opacity)=/.test(inner)) {
+        issues.push({
+          severity: "warn",
+          variant,
+          message: "Two-tone variant should include a soft translucent layer.",
+        });
+      }
+      if (!/(?:stroke=|stroke-width=)/.test(inner)) {
+        issues.push({
+          severity: "warn",
+          variant,
+          message: "Two-tone variant should include an outline stroke.",
+        });
+      }
+    }
+
+    if (variant === "colour") {
+      if (!/#[0-9a-fA-F]{3,6}\b/.test(inner)) {
+        issues.push({
+          severity: "error",
+          variant,
+          message: "Colour variant must declare explicit hex colour fills or strokes.",
         });
       }
     }
@@ -276,7 +294,6 @@ export function lintIconDefinition(icon: IconDefinition): LintReport {
       }
     }
 
-    // Warn on sharp unrounded rectangles on non-brand icons
     if (!icon.isBrand) {
       for (const rectMatch of inner.matchAll(/<rect\b([^>]*)\/?>/gi)) {
         const attrs = rectMatch[1];

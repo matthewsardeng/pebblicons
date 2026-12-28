@@ -1,9 +1,10 @@
-import type { IconDefinition } from "../../types/icon";
+import type { IconCategory, IconDefinition } from "../../types/icon";
+import { upgradeLegacyIcon, type LegacyIcon4 } from "../../lib/colour-palettes";
 import { FOLDER_BODY, FOLDER_TAB, circleHolePath, pillHolePath } from "../../lib/pebble-primitives";
 
 const S = 'stroke="currentColor" stroke-width="var(--pebble-stroke, 1.75)" stroke-linecap="round" stroke-linejoin="round" fill="none"';
 
-export const FILES_MEDIA_ICONS: IconDefinition[] = [
+const RAW_FILES_MEDIA_ICONS: LegacyIcon4[] = [
   {
     id: "folder",
     name: "Folder",
@@ -229,3 +230,81 @@ export const FILES_MEDIA_ICONS: IconDefinition[] = [
     },
   },
 ];
+
+const LEGACY_CATEGORY_MAP: Partial<Record<string, IconCategory>> = {
+  home: "interface",
+  search: "interface",
+  menu: "interface",
+  grid: "interface",
+  list: "interface",
+  "more-horizontal": "interface",
+  sidebar: "interface",
+  command: "interface",
+  filter: "interface",
+  sliders: "interface",
+  maximize: "interface",
+  close: "actions",
+  plus: "actions",
+  minus: "actions",
+  check: "actions",
+  refresh: "actions",
+  "chevron-right": "arrows",
+  "chevron-down": "arrows",
+  "arrow-right": "arrows",
+  "arrow-up-right": "arrows",
+  folder: "files",
+  "file-text": "files",
+  copy: "actions",
+  trash: "actions",
+  edit: "actions",
+  link: "actions",
+  paperclip: "actions",
+  download: "actions",
+  upload: "actions",
+  image: "media",
+  video: "media",
+  music: "media",
+  camera: "media",
+  play: "media",
+  pause: "media",
+  volume: "media",
+  user: "people",
+  users: "people",
+  settings: "interface",
+  "check-circle": "actions",
+  "alert-triangle": "security",
+  info: "interface",
+  "help-circle": "interface",
+  sun: "weather-nature",
+  moon: "weather-nature",
+  flame: "weather-nature",
+  globe: "maps-travel",
+  "map-pin": "maps-travel",
+  clock: "time",
+  calendar: "time",
+  bookmark: "files",
+  tag: "commerce",
+  heart: "health-science",
+  star: "sports-games",
+  sparkles: "actions",
+  "shopping-bag": "commerce",
+  "shopping-cart": "commerce",
+  package: "commerce",
+  "credit-card": "finance",
+  wallet: "finance",
+  "chart-bar": "finance",
+  "trending-up": "finance",
+  bolt: "weather-nature",
+  rocket: "maps-travel",
+  layers: "interface",
+  code: "development",
+  terminal: "development",
+  database: "development",
+  cloud: "development",
+  cpu: "devices",
+  "git-branch": "development",
+};
+
+export const FILES_MEDIA_ICONS: IconDefinition[] = RAW_FILES_MEDIA_ICONS.map((icon) =>
+  upgradeLegacyIcon(icon, LEGACY_CATEGORY_MAP[icon.id] ?? "files"),
+);

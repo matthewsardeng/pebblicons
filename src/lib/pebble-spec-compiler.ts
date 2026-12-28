@@ -1,9 +1,10 @@
 import type { IconCategory, IconDefinition } from "../types/icon";
+import { COLOUR_PALETTES, type ColourHue } from "./colour-palettes";
 import { isValidIconSlug, sanitizeSvgInner } from "./svg-sanitize";
 
 /**
  * Canonical single-source definition for a Pebblicons icon.
- * Author once as structured geometry layers, then deterministically compile all 4 variants.
+ * Author once as structured geometry layers, then deterministically compile all 6 variants.
  */
 export interface PebbleSpec {
   id: string;
@@ -11,6 +12,7 @@ export interface PebbleSpec {
   category: IconCategory;
   tags: string[];
   purpose: string;
+  hue?: ColourHue;
   multiColor?: {
     light: string;
     dark: string;
@@ -61,15 +63,46 @@ export function compilePebbleSpec(spec: PebbleSpec): CompileSpecResult {
 
   const secondaryRaw = spec.secondary?.trim() ?? "";
   const bulkAnchorRaw = spec.bulkAnchor?.trim() || secondaryRaw;
+  const pal = COLOUR_PALETTES[spec.hue ?? "teal"];
+  const cutouts = (spec.cutouts ?? []).map((c) => c.trim()).filter(Boolean);
 
   const solidParts = [combineEvenOddPath(spec.silhouette, spec.cutouts)];
   if (secondaryRaw) {
     solidParts.push(secondaryRaw);
   }
 
+  const twoToneParts = [
+    `<path fill="currentColor" fill-opacity="0.18" d="${spec.silhouette.trim()}" />`,
+    spec.outline.trim(),
+  ];
+
+  const colourParts = [
+    `<path fill="${cutouts.length > 0 ? pal.base : pal.soft}" d="${spec.silhouette.trim()}" />`,
+  ];
+  if (cutouts.length > 0) {
+    colourParts.push(`<path fill="${pal.detail}" d="${cutouts.join(" ")}" />`);
+  }
+  if (secondaryRaw) {
+    colourParts.push(
+      secondaryRaw
+        .replace(/currentColor/g, cutouts.length > 0 ? pal.soft : pal.base)
+        .replace(/var\(--pebble-stroke(?:,\s*[\d.]+)?\)/g, "1.9"),
+    );
+  }
+  if (cutouts.length === 0 && !secondaryRaw) {
+    colourParts.push(
+      spec.outline
+        .trim()
+        .replace(/currentColor/g, pal.deep)
+        .replace(/var\(--pebble-stroke(?:,\s*[\d.]+)?\)/g, "1.9"),
+    );
+  }
+
   const hybridParts = [combineEvenOddPath(spec.silhouette, spec.cutouts)];
   if (secondaryRaw) {
     hybridParts.push(wrapTonalLayer(secondaryRaw, "0.34"));
+  } else {
+    hybridParts.push(wrapTonalLayer(spec.outline, "0.34"));
   }
 
   const bulkParts = [
@@ -79,15 +112,19 @@ export function compilePebbleSpec(spec: PebbleSpec): CompileSpecResult {
     bulkParts.push(bulkAnchorRaw);
   }
 
+  const lineCheck = sanitizeSvgInner(spec.outline.trim());
   const solidCheck = sanitizeSvgInner(solidParts.join(""));
+  const twoToneCheck = sanitizeSvgInner(twoToneParts.join(""));
+  const colourCheck = sanitizeSvgInner(colourParts.join(""));
   const hybridCheck = sanitizeSvgInner(hybridParts.join(""));
   const bulkCheck = sanitizeSvgInner(bulkParts.join(""));
-  const lineCheck = sanitizeSvgInner(spec.outline.trim());
 
+  if (!lineCheck.ok) return { ok: false, error: `Line: ${lineCheck.error}` };
   if (!solidCheck.ok) return { ok: false, error: `Solid: ${solidCheck.error}` };
+  if (!twoToneCheck.ok) return { ok: false, error: `Two-tone: ${twoToneCheck.error}` };
+  if (!colourCheck.ok) return { ok: false, error: `Colour: ${colourCheck.error}` };
   if (!hybridCheck.ok) return { ok: false, error: `Hybrid: ${hybridCheck.error}` };
   if (!bulkCheck.ok) return { ok: false, error: `Bulk: ${bulkCheck.error}` };
-  if (!lineCheck.ok) return { ok: false, error: `Line: ${lineCheck.error}` };
 
   const icon: IconDefinition = {
     id,
@@ -98,17 +135,19 @@ export function compilePebbleSpec(spec: PebbleSpec): CompileSpecResult {
     multiColor: {
       light: spec.multiColor?.light && /^#[0-9a-fA-F]{6}$/.test(spec.multiColor.light)
         ? spec.multiColor.light
-        : "#0B7A6E",
+        : pal.base,
       dark: spec.multiColor?.dark && /^#[0-9a-fA-F]{6}$/.test(spec.multiColor.dark)
         ? spec.multiColor.dark
         : "#2DD4BF",
     },
     isCustom: true,
     variants: {
+      line: lineCheck.inner,
       solid: solidCheck.inner,
+      "two-tone": twoToneCheck.inner,
+      colour: colourCheck.inner,
       hybrid: hybridCheck.inner,
       bulk: bulkCheck.inner,
-      line: lineCheck.inner,
     },
   };
 
@@ -119,6 +158,7 @@ export const STARTER_PEBBLE_SPEC: PebbleSpec = {
   id: "badge-check-pill",
   name: "Verified Pill",
   category: "custom",
+  hue: "teal",
   tags: ["verified", "badge", "trust", "check", "pill"],
   purpose: "Mark verified accounts, approved specs, or trusted plugins",
   multiColor: { light: "#0B7A6E", dark: "#2DD4BF" },

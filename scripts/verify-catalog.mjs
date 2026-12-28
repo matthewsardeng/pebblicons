@@ -15,10 +15,12 @@ const tsxBin = path.join(
 
 const verifyCode = `
 import { ALL_ICONS } from "../src/data/icons/index.ts";
+import { ALL_VARIANTS } from "../src/types/icon.ts";
 import { lintIconDefinition } from "../src/lib/optical-linter.ts";
 
 const seen = new Set<string>();
 const duplicates: string[] = [];
+const byCategory: Record<string, number> = {};
 let errors = 0;
 let warns = 0;
 let variants = 0;
@@ -26,7 +28,8 @@ let variants = 0;
 for (const icon of ALL_ICONS) {
   if (seen.has(icon.id)) duplicates.push(icon.id);
   seen.add(icon.id);
-  variants += 4;
+  byCategory[icon.category] = (byCategory[icon.category] ?? 0) + 1;
+  variants += ALL_VARIANTS.length;
   const report = lintIconDefinition(icon);
   for (const issue of report.issues) {
     if (issue.severity === "error") {
@@ -45,7 +48,14 @@ console.log(JSON.stringify({
   duplicates,
   errors,
   warns,
+  categories: Object.keys(byCategory).length,
+  byCategory,
 }, null, 2));
+
+if (ALL_ICONS.length < 1000) {
+  console.error(\`Expected at least 1000 icons, found \${ALL_ICONS.length}.\`);
+  process.exit(1);
+}
 
 if (duplicates.length > 0 || errors > 0) {
   process.exit(1);
@@ -60,7 +70,6 @@ try {
   if (fs.existsSync(tmpScript)) fs.unlinkSync(tmpScript);
 }
 
-// Check for em dashes across source files
 function walk(dir) {
   const results = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -74,10 +83,10 @@ function walk(dir) {
 
 const emFiles = [];
 for (const file of walk(rootDir)) {
-  if (file.endsWith("index.html")) continue; // allow checking below too
   const txt = fs.readFileSync(file, "utf8");
   if (txt.includes("\u2014")) emFiles.push(path.relative(rootDir, file));
 }
 if (emFiles.length > 0) {
-  console.warn("Em dashes found in:", emFiles);
+  console.error("Em dashes found in:", emFiles);
+  process.exit(1);
 }
