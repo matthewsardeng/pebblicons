@@ -1,0 +1,109 @@
+{
+  "mode": "icon-spec-authoring",
+  "layout": "delivery",
+  "spec": "/home/matt/Documents/Work/Pebblicons/assets/app-icon/tmp/work/spec.json",
+  "work_spec": "tmp/work/spec.json",
+  "name": "Pebblicons",
+  "canvas": 1024,
+  "target_platforms": [
+    "Web",
+    "macOS",
+    "Windows"
+  ],
+  "deliverable_type": "source-package",
+  "source_reference": "",
+  "brief": "4-style superellipse icon foundry: 2x2 optical quartet showing Solid, Hybrid, Bulk, and Line pebble forms on a botanical teal studio field.",
+  "renderer": "@resvg/resvg-js",
+  "generated_files": [
+    "app-icon.preview.svg",
+    "app-icon.preview.png",
+    "app-icon.svg",
+    "app-icon.png",
+    "layers/01-background.svg",
+    "layers/02-pebble-tonal-bases.svg",
+    "layers/03-pebble-solid-marks.svg",
+    "tmp/README.md",
+    "tmp/reports/style-report.json",
+    "tmp/reports/package-verification.json",
+    "tmp/reports/reference-diff.png",
+    "tmp/reports/reference-overlay.png",
+    "tmp/reports/reference-side-by-side.png",
+    "tmp/reports/visual-review.json"
+  ],
+  "generated_directories": [
+    "tmp/reports",
+    "layers",
+    "tmp"
+  ],
+  "preview_svg": "app-icon.preview.svg",
+  "preview_png": "app-icon.preview.png",
+  "app_svg": "app-icon.svg",
+  "app_png": "app-icon.png",
+  "layers": [
+    "layers/01-background.svg",
+    "layers/02-pebble-tonal-bases.svg",
+    "layers/03-pebble-solid-marks.svg"
+  ],
+  "apple_adapter": null,
+  "preview_background_layers": [
+    {
+      "layer": "background",
+      "source_layer": "layers/01-background.svg",
+      "role": "preview-only-simple-fill"
+    }
+  ],
+  "icon_composer_layer_decisions": [],
+  "background_mode": "spec",
+  "semantic_review": {
+    "status": "exact-enough",
+    "identity_risk": "low",
+    "basis": "original geometric mark derived from Pebblicons 4-style superellipse brand system",
+    "route": "semantic-svg",
+    "notes": "Keep all foreground layers as pure filled SVG shapes with zero strokes, opacity attributes, or baked lighting."
+  },
+  "source_analysis": {
+    "fidelity_target": "clean 2x2 quartet expressing Solid, Hybrid, Bulk, and Line pebble styles on a botanical teal vertical gradient",
+    "identity_risk": "low",
+    "route": "semantic-svg",
+    "must_preserve": [
+      "centered 2x2 superellipse quartet representing Solid, Hybrid, Bulk, and Line",
+      "warm white foreground marks and opaque seafoam tonal bases",
+      "botanical teal vertical gradient background"
+    ],
+    "must_not_add": [
+      "strokes, opacity < 1, drop shadows, bevels, or highlight streaks",
+      "rounded platform mask inside foreground SVG layers"
+    ],
+    "components": [
+      {
+        "id": "pebble-tonal-bases",
+        "layer": "pebble-tonal-bases",
+        "format": "svg",
+        "spec_constraints": [
+          "opaque solid filled superellipse bases for Hybrid and Bulk quadrants",
+          "no stroke, no gradient, no opacity attribute"
+        ]
+      },
+      {
+        "id": "pebble-solid-marks",
+        "layer": "pebble-solid-marks",
+        "format": "svg",
+        "spec_constraints": [
+          "opaque warm white filled SVG paths using evenodd rule for ink-trap cutouts and ring",
+          "no stroke, no gradient, no opacity attribute"
+        ]
+      }
+    ],
+    "acceptance_checks": [
+      "all four quadrants remain distinct and optically balanced at 1024 px and 64 px",
+      "package verification reports zero warnings and zero svg_material_warnings"
+    ]
+  },
+  "warnings": [],
+  "claims": [
+    "spec-driven reusable cross-platform icon source package",
+    "semantic source layers retained",
+    "rounded preview PNG rendered by @resvg/resvg-js",
+    "unrounded app/source canvas outputs retained separately from preview masking"
+  ]
+}

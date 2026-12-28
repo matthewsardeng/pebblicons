@@ -1,0 +1,84 @@
+{
+  "status": "ok",
+  "out": "/home/matt/Documents/Work/Pebblicons/assets/app-icon",
+  "style_report": "tmp/reports/style-report.json",
+  "reports_dir": "tmp/reports",
+  "target_platforms": [
+    "Web",
+    "macOS",
+    "Windows"
+  ],
+  "canvas": {
+    "width": 1024,
+    "height": 1024
+  },
+  "preview_svg": "app-icon.preview.svg",
+  "preview_png": {
+    "width": 1024,
+    "height": 1024,
+    "visible_pixels": 1006147,
+    "visible_bounds": {
+      "min_x": 0,
+      "min_y": 0,
+      "max_x": 1023,
+      "max_y": 1023
+    }
+  },
+  "app_svg": "app-icon.svg",
+  "app_png": {
+    "width": 1024,
+    "height": 1024,
+    "visible_pixels": 1048576,
+    "visible_bounds": {
+      "min_x": 0,
+      "min_y": 0,
+      "max_x": 1023,
+      "max_y": 1023
+    }
+  },
+  "generic_assets": {
+    "layers": [
+      "layers/01-background.svg",
+      "layers/02-pebble-tonal-bases.svg",
+      "layers/03-pebble-solid-marks.svg"
+    ]
+  },
+  "apple_adapter": null,
+  "generated_files_manifest_validation": {
+    "status": "valid",
+    "files": [
+      "app-icon.preview.svg",
+      "app-icon.preview.png",
+      "app-icon.svg",
+      "app-icon.png",
+      "layers/01-background.svg",
+      "layers/02-pebble-tonal-bases.svg",
+      "layers/03-pebble-solid-marks.svg",
+      "tmp/README.md",
+      "tmp/reports/style-report.json",
+      "tmp/reports/package-verification.json",
+      "tmp/reports/reference-diff.png",
+      "tmp/reports/reference-overlay.png",
+      "tmp/reports/reference-side-by-side.png",
+      "tmp/reports/visual-review.json"
+    ],
+    "problems": []
+  },
+  "visual_review": {
+    "decision": "accepted",
+    "reviewer": "self-visual-review",
+    "evidence": [
+      "app-icon.preview.png (1024x1024)",
+      "pebblicons-64.png (64x64 downscale)"
+    ],
+    "notes": "Inspected all 4 superellipse quadrants (Solid, Hybrid, Bulk, Line) at 1024 px and 64 px after tightening the Top-Right Hybrid inner pebble inset; zero overhangs, balanced gutters, clean opaque filled SVGs."
+  },
+  "outcome": {
+    "pixel_status": "not_required",
+    "route_status": "generic_assets_ready",
+    "review_required": false
+  },
+  "reference_comparison": null,
+  "warnings": [],
+  "failures": []
+}

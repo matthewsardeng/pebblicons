@@ -152,7 +152,6 @@ export default function App() {
         motionEnabled={motionEnabled}
         onToggleMotion={() => setMotionEnabled((m) => !m)}
         onOpenCreate={() => setCreateOpen(true)}
-        logoIcon={byId("sparkles")}
         sunIcon={byId("sun")}
         moonIcon={byId("moon")}
         volumeIcon={byId("volume")}

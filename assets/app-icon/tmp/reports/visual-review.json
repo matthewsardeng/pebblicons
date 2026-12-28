@@ -1,0 +1,9 @@
+{
+  "decision": "accepted",
+  "reviewer": "self-visual-review",
+  "evidence": [
+    "app-icon.preview.png (1024x1024)",
+    "pebblicons-64.png (64x64 downscale)"
+  ],
+  "notes": "Inspected all 4 superellipse quadrants (Solid, Hybrid, Bulk, Line) at 1024 px and 64 px after tightening the Top-Right Hybrid inner pebble inset; zero overhangs, balanced gutters, clean opaque filled SVGs."
+}
