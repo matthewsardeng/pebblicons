@@ -1,5 +1,6 @@
 import { useEffect, useState, type ChangeEvent } from "react";
 import {
+  ALL_VARIANTS,
   CATEGORY_META,
   ICON_VARIANTS,
   type IconCategory,
@@ -132,7 +133,7 @@ export function CreateIconModal({
       }
 
       const next: Record<IconVariant, string> = { ...variants };
-      for (const v of ["solid", "hybrid", "bulk", "line"] as const) {
+      for (const v of ALL_VARIANTS) {
         const res = sanitizeSvgInner(String(parsed.variants[v] ?? ""));
         if (!res.ok) {
           setStatusMsg({ kind: "err", text: `Variant "${v}": ${res.error}` });
@@ -141,7 +142,7 @@ export function CreateIconModal({
         next[v] = res.inner;
       }
       setVariants(next);
-      setStatusMsg({ kind: "ok", text: "Imported all 4 variants into live preview." });
+      setStatusMsg({ kind: "ok", text: "Imported all 6 variants into live preview." });
     } catch {
       setStatusMsg({ kind: "err", text: "Could not parse JSON. Ensure no trailing commas or stray text." });
     }
@@ -170,7 +171,7 @@ export function CreateIconModal({
       setDarkColor(nextIcon.multiColor.dark);
       setVariants(nextIcon.variants);
       setJsonInput(JSON.stringify(nextIcon, null, 2));
-      setStatusMsg({ kind: "ok", text: `Compiled "${nextIcon.id}" into 4 synchronized styles.` });
+      setStatusMsg({ kind: "ok", text: `Compiled "${nextIcon.id}" into 6 synchronized styles.` });
     } catch {
       setStatusMsg({ kind: "err", text: "Invalid Pebble Spec JSON." });
     }
@@ -207,7 +208,7 @@ export function CreateIconModal({
       setJsonInput(JSON.stringify(data.icon, null, 2));
       setStatusMsg({
         kind: "ok",
-        text: `Generated 4 styles via ${data.provider ?? "AI"}. Review lint score and click Save.`,
+        text: `Generated 6 styles via ${data.provider ?? "AI"}. Review lint score and click Save.`,
       });
     } catch {
       setStatusMsg({ kind: "err", text: "Dev server API unreachable." });
@@ -276,7 +277,7 @@ export function CreateIconModal({
               Foundry Studio / Hybrid Dual-Mode
             </p>
             <h2 id="studio-title" className="text-base sm:text-lg font-bold tracking-tight">
-              Create New 4-Style Icon
+              Create New 6-Style Icon
             </h2>
           </div>
           <button
@@ -302,7 +303,7 @@ export function CreateIconModal({
                     setName(e.target.value);
                     setSlug(slugifyIconName(e.target.value));
                   }}
-                  className="w-full min-h-[36px] rounded border px-2.5 text-xs"
+                  className="w-full h-[36px] rounded border px-2.5 py-0 text-xs leading-normal"
                   style={{ borderColor: "var(--line-strong)", backgroundColor: "var(--bg)", color: "var(--ink)" }}
                 />
               </label>
@@ -323,7 +324,7 @@ export function CreateIconModal({
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value as IconCategory)}
-                  className="w-full min-h-[36px] rounded border px-2.5 text-xs"
+                  className="w-full h-[36px] rounded border px-2.5 py-0 text-xs leading-normal"
                   style={{ borderColor: "var(--line-strong)", backgroundColor: "var(--bg)", color: "var(--ink)" }}
                 >
                   {CATEGORY_META.map((c) => (
@@ -336,7 +337,7 @@ export function CreateIconModal({
                 <input
                   value={tags}
                   onChange={(e) => setTags(e.target.value)}
-                  className="w-full min-h-[36px] rounded border px-2.5 text-xs"
+                  className="w-full h-[36px] rounded border px-2.5 py-0 text-xs leading-normal"
                   style={{ borderColor: "var(--line-strong)", backgroundColor: "var(--bg)", color: "var(--ink)" }}
                 />
               </label>
@@ -425,7 +426,7 @@ export function CreateIconModal({
                   color: mode === "spec" ? "var(--bg)" : "var(--ink-secondary)",
                 }}
               >
-                Pebble Spec (1-&gt;4)
+                Pebble Spec (1-&gt;6)
               </button>
               <button
                 type="button"
@@ -443,7 +444,7 @@ export function CreateIconModal({
             {mode === "spec" ? (
               <div className="space-y-3">
                 <p className="font-mono text-xs" style={{ color: "var(--ink-muted)" }}>
-                  Author one canonical PebbleSpec (silhouette, cutouts, secondary, bulkAnchor, outline) and compile all 4 styles at once.
+                  Author one canonical PebbleSpec (silhouette, cutouts, secondary, bulkAnchor, outline) and compile all 6 styles at once.
                 </p>
                 <textarea
                   value={specInput}
@@ -459,7 +460,7 @@ export function CreateIconModal({
                     className="min-h-[34px] rounded px-3.5 text-xs font-semibold cursor-pointer"
                     style={{ backgroundColor: "var(--accent)", color: "var(--accent-ink)" }}
                   >
-                    Compile 4 Styles
+                    Compile 6 Styles
                   </button>
                   <button
                     type="button"
@@ -475,7 +476,7 @@ export function CreateIconModal({
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-xs" style={{ color: "var(--ink-muted)" }}>
-                    1. Copy strict 4-style Foundry Prompt
+                    1. Copy strict 6-style Foundry Prompt
                   </span>
                   <button
                     type="button"
@@ -589,7 +590,7 @@ export function CreateIconModal({
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
-                  Live 4-Style Preview (Light &amp; Dark)
+                  Live 6-Style Preview (Light &amp; Dark)
                 </span>
                 <span className="font-mono text-xs tabular-nums" style={{ color: lint.passed ? "#0B7A6E" : "#DC2626" }}>
                   QA {lint.score}/100
@@ -687,7 +688,7 @@ export function CreateIconModal({
 
               {lint.issues.length === 0 ? (
                 <p className="text-xs" style={{ color: "#0B7A6E" }}>
-                  All 4 variants pass XML structure, optical bounds, 16px legibility, XSS sanitization, and Pebblicons grammar rules.
+                  All 6 variants pass XML structure, optical bounds, 16px legibility, XSS sanitization, and Pebblicons grammar rules.
                 </p>
               ) : (
                 <ul className="space-y-1 text-xs">
