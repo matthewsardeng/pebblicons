@@ -17,7 +17,7 @@ interface CatalogHeaderProps {
   motionEnabled: boolean;
   onToggleMotion: () => void;
   onOpenCreate: () => void;
-  logoIcon: IconDefinition;
+  logoIcon?: IconDefinition;
   sunIcon: IconDefinition;
   moonIcon: IconDefinition;
   volumeIcon: IconDefinition;
@@ -38,7 +38,6 @@ export function CatalogHeader({
   motionEnabled,
   onToggleMotion,
   onOpenCreate,
-  logoIcon,
   sunIcon,
   moonIcon,
   volumeIcon,
@@ -57,9 +56,12 @@ export function CatalogHeader({
         {/* Brand + Primary Tabs */}
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2.5 pr-4 border-r" style={{ borderColor: "var(--line)" }}>
-            <span className="pebble-svg inline-flex h-6 w-6 shrink-0" style={{ color: "var(--accent)" }}>
-              <PebbleGlyph markup={logoIcon.variants.hybrid} />
-            </span>
+            <img
+              src="/favicon.svg"
+              alt=""
+              aria-hidden="true"
+              className="h-7 w-7 shrink-0 rounded-md"
+            />
             <div className="leading-tight">
               <span className="text-sm font-extrabold tracking-tight block">Pebblicons</span>
               <span

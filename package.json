@@ -5,7 +5,7 @@
   "type": "module",
   "license": "MIT",
   "author": "Matthew Sardeng",
-  "description": "Custom 4-style rounded superellipse and ink-trap icon catalog, single-source Pebble Spec compiler, optical QA linter, and CLI.",
+  "description": "114 free open-source rounded icons in 4 synchronized styles (Solid, Hybrid, Bulk, Line) with a local studio and CLI.",
   "keywords": [
     "icons",
     "svg",
