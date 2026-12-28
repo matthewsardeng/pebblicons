@@ -1,0 +1,56 @@
+{
+  "name": "pebblicons",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "license": "MIT",
+  "author": "Matthew Sardeng",
+  "description": "Custom 4-style rounded superellipse and ink-trap icon catalog, single-source Pebble Spec compiler, optical QA linter, and CLI.",
+  "keywords": [
+    "icons",
+    "svg",
+    "react",
+    "vue",
+    "css-tokens",
+    "design-system",
+    "cli",
+    "icon-library"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "dist-catalog",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "pebblicons": "./bin/pebblicons.mjs"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build && node scripts/compile-catalog.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "compile:catalog": "node scripts/compile-catalog.mjs",
+    "verify:catalog": "node scripts/verify-catalog.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.2.5",
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.5",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  }
+}
