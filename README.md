@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/banner.png" width="100%" alt="Pebblicons: 114 rounded icons in four synchronized styles" />
+  <img src="./assets/banner.png" width="100%" alt="Pebblicons: A growing library of rounded icons in four synchronized styles" />
 </p>
 
 <p align="center">
@@ -8,11 +8,13 @@
   <a href="./CONTRIBUTING.md"><img src="https://img.shields.io/badge/Contributing-595854?style=flat&logo=opensourceinitiative&logoColor=white" alt="Contributing" /></a>
 </p>
 
-Pebblicons is a free, open-source library of **114 rounded icons** designed so every icon comes in **four matched weights** (`Solid`, `Hybrid`, `Bulk`, and `Line`). Swap styles between active tabs, muted navigation, badges, and empty states without mixing incompatible icon packs, then test and export everything from the built-in browser studio or CLI.
+Pebblicons is an actively growing, free open-source library of **rounded icons** where every icon ships in **four matched weights** (`Solid`, `Hybrid`, `Bulk`, and `Line`). Swap styles between active tabs, muted navigation, badges, and empty states without mixing incompatible icon packs, then test and export everything from the built-in browser studio or CLI.
+
+> **Actively growing:** New icons, categories, and brand marks are being added regularly. You can also build matching custom icons offline anytime inside the local studio.
 
 ## Preview
 
-![Four synchronized Pebblicons styles and 24 brand marks across light and dark surfaces](./assets/showcase-styles.png)
+![Four synchronized Pebblicons styles and multi-color brand marks across light and dark surfaces](./assets/showcase-styles.png)
 
 ![Pebblicons browser foundry for browsing, previewing, and exporting icons](./assets/showcase-foundry.png)
 
@@ -27,8 +29,8 @@ Pebblicons is a free, open-source library of **114 rounded icons** designed so e
 
 ## What you get
 
-- **114 icons, 456 ready variants:** Covers interface, communication, files, media, security, commerce, developer tools, and status symbols on one consistent `24x24` rounded grid.
-- **24 multi-color brand marks:** Includes `github`, `google`, `figma`, `slack`, `instagram`, `discord`, `youtube`, `spotify`, `stripe`, `vercel`, `notion`, `linear`, and more. Official multi-color palettes adapt automatically for dark and monochrome themes.
+- **Growing library, 4 matched variants per icon:** Covers interface, communication, files, media, security, commerce, developer tools, and status symbols on one consistent `24x24` rounded grid, with new icons added continuously.
+- **Multi-color brand marks:** Includes popular social and web marks (`github`, `google`, `figma`, `slack`, `instagram`, `discord`, `youtube`, `spotify`, `stripe`, `vercel`, `notion`, `linear`, and more). Official multi-color palettes adapt automatically for dark and monochrome themes.
 - **Light and Dark UI stress tester:** Preview icons inside realistic `#FFFFFF` and `#0D1117` app shells at `16px`, `18px`, and `20px` before copying them into your app.
 - **One-click exports:** Copy or download raw SVG, typed React TSX (`variant` prop or single), Vue 3 SFC, CSS mask tokens, or PNG (`64px` to `512px`).
 - **Offline icon studio & QA linter:** Build custom matching icons locally from a single `PebbleSpec` definition (`1 -> 4` styles), trace reference images, and validate bounds automatically.
