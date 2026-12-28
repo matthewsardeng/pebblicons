@@ -1,195 +1,134 @@
 import type { IconDefinition } from "../types/icon";
-import type { SoundPreset } from "../lib/sound-engine";
 import { PebbleGlyph } from "./PebbleGlyph";
 
-export type AppView = "catalog" | "stress-tester";
+export type AppView = "catalog" | "compare" | "stress-tester";
 
 interface CatalogHeaderProps {
   view: AppView;
   onViewChange: (view: AppView) => void;
-  totalIcons: number;
   darkMode: boolean;
   onToggleTheme: () => void;
-  soundEnabled: boolean;
-  onToggleSound: () => void;
-  soundPreset: SoundPreset;
-  onSoundPresetChange: (preset: SoundPreset) => void;
-  motionEnabled: boolean;
-  onToggleMotion: () => void;
   onOpenCreate: () => void;
-  logoIcon?: IconDefinition;
   sunIcon: IconDefinition;
   moonIcon: IconDefinition;
-  volumeIcon: IconDefinition;
-  plusIcon: IconDefinition;
   pinnedCount: number;
 }
 
 export function CatalogHeader({
   view,
   onViewChange,
-  totalIcons,
   darkMode,
   onToggleTheme,
-  soundEnabled,
-  onToggleSound,
-  soundPreset,
-  onSoundPresetChange,
-  motionEnabled,
-  onToggleMotion,
   onOpenCreate,
   sunIcon,
   moonIcon,
-  volumeIcon,
-  plusIcon,
   pinnedCount,
 }: CatalogHeaderProps) {
+  const navBtnClass = (active: boolean) =>
+    `min-h-[34px] rounded-full px-3 text-[13px] sm:text-[14px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+      active
+        ? "text-[var(--ink)] bg-[var(--card)]"
+        : "text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--card)]"
+    }`;
+
   return (
-    <header
-      className="sticky top-0 z-30 border-b backdrop-blur-sm"
-      style={{
-        backgroundColor: "color-mix(in srgb, var(--surface) 94%, transparent)",
-        borderColor: "var(--line)",
-      }}
-    >
-      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
-        {/* Brand + Primary Tabs */}
-        <div className="flex flex-wrap items-center gap-4">
-          <div className="flex items-center gap-2.5 pr-4 border-r" style={{ borderColor: "var(--line)" }}>
-            <img
-              src="/favicon.svg"
-              alt=""
-              aria-hidden="true"
-              className="h-7 w-7 shrink-0 rounded-md"
-            />
-            <div className="leading-tight">
-              <span className="text-sm font-extrabold tracking-tight block">Pebblicons</span>
-              <span
-                className="font-mono text-xs tabular-nums block"
-                style={{ color: "var(--ink-muted)" }}
-              >
-                {totalIcons} icons / {totalIcons * 4} styles
-              </span>
-            </div>
-          </div>
+    <header className="wrap py-3 sm:py-0 sm:h-16 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-4">
+      <div className="flex items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={() => onViewChange("catalog")}
+          className="brand-mark-btn flex items-center gap-[9px] text-[15px] font-semibold tracking-tight cursor-pointer shrink-0"
+          style={{ color: "var(--ink)" }}
+        >
+          <img
+            src="/favicon.svg"
+            alt=""
+            aria-hidden="true"
+            className="brand-mark h-[26px] w-[26px] rounded-[8px] shrink-0"
+          />
+          <span>Pebblicons</span>
+        </button>
 
-          <nav className="flex items-center gap-1" aria-label="Primary navigation">
-            <button
-              type="button"
-              onClick={() => onViewChange("catalog")}
-              className="min-h-[36px] rounded px-3 text-xs font-semibold transition-colors cursor-pointer"
-              style={{
-                backgroundColor: view === "catalog" ? "var(--ink)" : "transparent",
-                color: view === "catalog" ? "var(--bg)" : "var(--ink-secondary)",
-              }}
-            >
-              Catalog
-            </button>
-            <button
-              type="button"
-              onClick={() => onViewChange("stress-tester")}
-              className="min-h-[36px] rounded px-3 text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5"
-              style={{
-                backgroundColor: view === "stress-tester" ? "var(--ink)" : "transparent",
-                color: view === "stress-tester" ? "var(--bg)" : "var(--ink-secondary)",
-              }}
-            >
-              <span>UI Stress Tester</span>
-              {pinnedCount > 0 && (
-                <span className="font-mono text-xs tabular-nums opacity-80">({pinnedCount})</span>
-              )}
-            </button>
-          </nav>
-        </div>
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+          className="sm:hidden inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all cursor-pointer active:scale-92"
+          style={{
+            backgroundColor: "var(--card)",
+            color: "var(--ink)",
+          }}
+        >
+          <span className="pebble-svg inline-flex h-[18px] w-[18px]">
+            <PebbleGlyph markup={darkMode ? sunIcon.variants.line : moonIcon.variants.line} />
+          </span>
+        </button>
+      </div>
 
-        {/* Utility Controls */}
-        <div className="flex flex-wrap items-center gap-2">
+      <nav
+        className="no-scrollbar flex items-center justify-between sm:justify-end gap-0.5 overflow-x-auto"
+        aria-label="Site"
+      >
+        <div className="flex items-center gap-0.5">
           <button
             type="button"
-            onClick={onToggleMotion}
-            aria-pressed={motionEnabled}
-            className="min-h-[36px] rounded border px-2.5 text-xs font-mono transition-colors cursor-pointer"
-            style={{
-              borderColor: motionEnabled ? "var(--accent)" : "var(--line)",
-              color: motionEnabled ? "var(--accent)" : "var(--ink-muted)",
-              backgroundColor: "transparent",
-            }}
-            title="Toggle micro-hop icon motion"
+            onClick={() => onViewChange("catalog")}
+            aria-current={view === "catalog" ? "page" : undefined}
+            className={navBtnClass(view === "catalog")}
           >
-            Motion: {motionEnabled ? "On" : "Off"}
+            Icons
           </button>
-
-          <div className="inline-flex items-center gap-1">
-            <button
-              type="button"
-              onClick={onToggleSound}
-              aria-pressed={soundEnabled}
-              className="min-h-[36px] rounded border px-2.5 text-xs font-mono inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-              style={{
-                borderColor: soundEnabled ? "var(--accent)" : "var(--line)",
-                color: soundEnabled ? "var(--accent)" : "var(--ink-muted)",
-                backgroundColor: "transparent",
-              }}
-              title="Toggle subtle UI click sound"
-            >
-              <span className="pebble-svg inline-flex h-4 w-4">
-                <PebbleGlyph markup={soundEnabled ? volumeIcon.variants.hybrid : volumeIcon.variants.line} />
-              </span>
-              <span>{soundEnabled ? "Sound" : "Muted"}</span>
-            </button>
-            {soundEnabled && (
-              <select
-                value={soundPreset}
-                onChange={(e) => onSoundPresetChange(e.target.value as SoundPreset)}
-                aria-label="Sound preset"
-                className="min-h-[36px] rounded border px-2 text-xs font-mono cursor-pointer"
-                style={{
-                  borderColor: "var(--line)",
-                  backgroundColor: "var(--surface)",
-                  color: "var(--ink)",
-                }}
-              >
-                <option value="drip">Drip</option>
-                <option value="timber">Timber</option>
-                <option value="latch">Latch</option>
-                <option value="chime">Chime</option>
-              </select>
+          <button
+            type="button"
+            onClick={() => onViewChange("compare")}
+            aria-current={view === "compare" ? "page" : undefined}
+            className={navBtnClass(view === "compare")}
+          >
+            Compare
+          </button>
+          <button
+            type="button"
+            onClick={() => onViewChange("stress-tester")}
+            aria-current={view === "stress-tester" ? "page" : undefined}
+            className={`${navBtnClass(view === "stress-tester")} inline-flex items-center gap-1`}
+          >
+            <span>Stress Tester</span>
+            {pinnedCount > 0 && (
+              <span className="font-mono text-[11px] opacity-65 tabular-nums">{pinnedCount}</span>
             )}
-          </div>
-
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            className="min-h-[36px] rounded border px-2.5 text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-            style={{
-              borderColor: "var(--line)",
-              color: "var(--ink)",
-              backgroundColor: "transparent",
-            }}
-            aria-label={darkMode ? "Switch to Light theme" : "Switch to Dark theme"}
-          >
-            <span className="pebble-svg inline-flex h-4 w-4">
-              <PebbleGlyph markup={darkMode ? sunIcon.variants.hybrid : moonIcon.variants.hybrid} />
-            </span>
-            <span>{darkMode ? "Light" : "Dark"}</span>
           </button>
-
           <button
             type="button"
             onClick={onOpenCreate}
-            className="min-h-[36px] rounded px-3.5 text-xs font-semibold inline-flex items-center gap-1.5 transition-opacity hover:opacity-90 cursor-pointer"
-            style={{
-              backgroundColor: "var(--accent)",
-              color: "var(--accent-ink)",
-            }}
+            className={navBtnClass(false)}
           >
-            <span className="pebble-svg inline-flex h-4 w-4">
-              <PebbleGlyph markup={plusIcon.variants.line} />
-            </span>
-            <span>Create Icon</span>
+            Studio
           </button>
+          <a
+            href="https://github.com/matthewsardeng/Pebblicons"
+            target="_blank"
+            rel="noreferrer"
+            className="hidden sm:inline-flex items-center min-h-[34px] rounded-full px-3 text-[14px] font-medium text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--card)] transition-colors"
+          >
+            GitHub
+          </a>
         </div>
-      </div>
+
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+          className="hidden sm:inline-flex ml-1.5 h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all cursor-pointer active:scale-92"
+          style={{
+            backgroundColor: "var(--card)",
+            color: "var(--ink)",
+          }}
+        >
+          <span className="pebble-svg inline-flex h-[18px] w-[18px]">
+            <PebbleGlyph markup={darkMode ? sunIcon.variants.line : moonIcon.variants.line} />
+          </span>
+        </button>
+      </nav>
     </header>
   );
 }

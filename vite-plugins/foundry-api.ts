@@ -3,7 +3,7 @@ import path from "node:path";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { Plugin } from "vite";
 import { loadEnv } from "vite";
-import type { IconCategory, IconDefinition, IconVariant } from "../src/types/icon";
+import { ALL_VARIANTS, type IconCategory, type IconDefinition, type IconVariant } from "../src/types/icon";
 import { isValidIconSlug, sanitizeSvgInner } from "../src/lib/svg-sanitize";
 import { lintIconDefinition } from "../src/lib/optical-linter";
 import { buildFoundryBlueprintPrompt } from "../src/lib/prompt-blueprint";
@@ -68,13 +68,15 @@ function sanitizeIncomingIcon(raw: Record<string, unknown>): {
 
   const rawVariants = (raw.variants ?? {}) as Record<string, unknown>;
   const variants: Record<IconVariant, string> = {
+    line: "",
     solid: "",
+    "two-tone": "",
+    colour: "",
     hybrid: "",
     bulk: "",
-    line: "",
   };
 
-  for (const key of ["solid", "hybrid", "bulk", "line"] as const) {
+  for (const key of ALL_VARIANTS) {
     const check = sanitizeSvgInner(String(rawVariants[key] ?? ""));
     if (!check.ok) {
       return { ok: false, error: `Variant "${key}": ${check.error}` };

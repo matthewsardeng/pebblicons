@@ -1,4 +1,4 @@
-import type { IconDefinition, IconVariant } from "../types/icon";
+import { ALL_VARIANTS, type IconDefinition, type IconVariant } from "../types/icon";
 
 export interface ExportOptions {
   size?: number;
@@ -20,6 +20,7 @@ export function resolveVariantMarkup(
   strokeWidth = 1.75,
   color?: string,
   brandPalette?: Record<string, string>,
+  preserveColour = false,
 ): string {
   let out = inner.replace(/var\(--pebble-stroke(?:,\s*[\d.]+)?\)/g, String(strokeWidth));
   if (brandPalette) {
@@ -33,9 +34,10 @@ export function resolveVariantMarkup(
     out = out.replace(/var\(--b-sec-op(?:,\s*([\d.]+))?\)/g, (_, fb: string) => fb || "0.45");
     out = out.replace(/var\(--b\d+(?:,\s*([^)]+))?\)/g, (_, fb: string) => fb?.trim() || "currentColor");
   }
-  if (color && color !== "currentColor") {
+  if (!preserveColour && color && color !== "currentColor") {
     out = out.replace(/currentColor/g, color);
   }
+  out = out.replace(/var\(--pebble-cut(?:,\s*([^)]+))?\)/g, (_, fb: string) => fb?.trim() || "#FFFFFF");
   return out;
 }
 
@@ -46,14 +48,34 @@ export function buildFullSvg(
 ): string {
   const size = opts.size ?? 24;
   const strokeWidth = opts.strokeWidth ?? 1.75;
-  const color = opts.color ?? "currentColor";
+  const isColour = variant === "colour";
+  const color = isColour ? "currentColor" : (opts.color ?? "currentColor");
   const resolved = resolveVariantMarkup(
     icon.variants[variant],
     strokeWidth,
     color,
     opts.brandPalette,
+    isColour,
   );
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" color="${color}">\n  ${resolved.replace(/\n/g, "\n  ")}\n</svg>`;
+  const colorAttr = isColour ? "" : ` color="${color}"`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none"${colorAttr}>\n  ${resolved.replace(/\n/g, "\n  ")}\n</svg>`;
+}
+
+export function buildUsageSnippet(
+  icon: IconDefinition,
+  variant: IconVariant,
+  customColor?: string | null,
+): string {
+  const compName = `${pascalCaseFromSlug(icon.id)}Icon`;
+  const props: string[] = [];
+  if (variant !== "line") {
+    props.push(`variant="${variant}"`);
+  }
+  if (customColor && variant !== "colour") {
+    props.push(`color="${customColor.toUpperCase()}"`);
+  }
+  const propStr = props.length > 0 ? ` ${props.join(" ")}` : "";
+  return `import { ${compName} } from 'pebblicons';\n\n<${compName}${propStr} />`;
 }
 
 function toJsxAttributes(svgFragment: string): string {
@@ -82,26 +104,17 @@ export function buildReactTsx(
   const defaultStroke = opts.strokeWidth ?? 1.75;
 
   if (variant === "all") {
-    const jsxSolid = toJsxAttributes(icon.variants.solid).replace(
-      /var\(--pebble-stroke(?:,\s*[\d.]+)?\)/g,
-      "{strokeWidth}",
-    );
-    const jsxHybrid = toJsxAttributes(icon.variants.hybrid).replace(
-      /var\(--pebble-stroke(?:,\s*[\d.]+)?\)/g,
-      "{strokeWidth}",
-    );
-    const jsxBulk = toJsxAttributes(icon.variants.bulk).replace(
-      /var\(--pebble-stroke(?:,\s*[\d.]+)?\)/g,
-      "{strokeWidth}",
-    );
-    const jsxLine = toJsxAttributes(icon.variants.line).replace(
-      /strokeWidth="var\(--pebble-stroke(?:,\s*[\d.]+)?\)"/g,
-      "strokeWidth={strokeWidth}",
-    );
+    const blocks = ALL_VARIANTS.map((v) => {
+      const jsx = toJsxAttributes(icon.variants[v]).replace(
+        /strokeWidth="var\(--pebble-stroke(?:,\s*[\d.]+)?\)"/g,
+        "strokeWidth={strokeWidth}",
+      ).replace(/var\(--pebble-stroke(?:,\s*[\d.]+)?\)/g, "{strokeWidth}");
+      return `      {variant === "${v}" && (\n        <>\n          ${jsx.replace(/\n/g, "\n          ")}\n        </>\n      )}`;
+    }).join("\n");
 
     return `import type { SVGProps } from "react";
 
-export type PebbleVariant = "solid" | "hybrid" | "bulk" | "line";
+export type PebbleVariant = "line" | "solid" | "two-tone" | "colour" | "hybrid" | "bulk";
 
 export interface ${compName}Props extends SVGProps<SVGSVGElement> {
   variant?: PebbleVariant;
@@ -110,7 +123,7 @@ export interface ${compName}Props extends SVGProps<SVGSVGElement> {
 }
 
 export function ${compName}({
-  variant = "hybrid",
+  variant = "line",
   size = ${defaultSize},
   strokeWidth = ${defaultStroke},
   color = "currentColor",
@@ -127,26 +140,7 @@ export function ${compName}({
       aria-hidden="true"
       {...props}
     >
-      {variant === "solid" && (
-        <>
-          ${jsxSolid.replace(/\n/g, "\n          ")}
-        </>
-      )}
-      {variant === "hybrid" && (
-        <>
-          ${jsxHybrid.replace(/\n/g, "\n          ")}
-        </>
-      )}
-      {variant === "bulk" && (
-        <>
-          ${jsxBulk.replace(/\n/g, "\n          ")}
-        </>
-      )}
-      {variant === "line" && (
-        <>
-          ${jsxLine.replace(/\n/g, "\n          ")}
-        </>
-      )}
+${blocks}
     </svg>
   );
 }
@@ -154,7 +148,7 @@ export function ${compName}({
   }
 
   const jsx = toJsxAttributes(
-    resolveVariantMarkup(icon.variants[variant], defaultStroke),
+    resolveVariantMarkup(icon.variants[variant], defaultStroke, undefined, undefined, variant === "colour"),
   );
   return `import type { SVGProps } from "react";
 
@@ -190,16 +184,21 @@ export function buildVueSfc(
   const defaultStroke = opts.strokeWidth ?? 1.75;
 
   if (variant === "all") {
+    const branches = ALL_VARIANTS.map((v, idx) => {
+      const directive = idx === 0 ? `v-if="variant === '${v}'"` : idx === ALL_VARIANTS.length - 1 ? "v-else" : `v-else-if="variant === '${v}'"`;
+      return `    <template ${directive}>\n      ${icon.variants[v].replace(/\n/g, "\n      ")}\n    </template>`;
+    }).join("\n");
+
     return `<script setup lang="ts">
 withDefaults(
   defineProps<{
-    variant?: "solid" | "hybrid" | "bulk" | "line";
+    variant?: "line" | "solid" | "two-tone" | "colour" | "hybrid" | "bulk";
     size?: number | string;
     strokeWidth?: number;
     color?: string;
   }>(),
   {
-    variant: "hybrid",
+    variant: "line",
     size: ${defaultSize},
     strokeWidth: ${defaultStroke},
     color: "currentColor",
@@ -217,24 +216,13 @@ withDefaults(
     :style="{ color, '--pebble-stroke': String(strokeWidth) }"
     aria-hidden="true"
   >
-    <template v-if="variant === 'solid'">
-      ${icon.variants.solid.replace(/\n/g, "\n      ")}
-    </template>
-    <template v-else-if="variant === 'hybrid'">
-      ${icon.variants.hybrid.replace(/\n/g, "\n      ")}
-    </template>
-    <template v-else-if="variant === 'bulk'">
-      ${icon.variants.bulk.replace(/\n/g, "\n      ")}
-    </template>
-    <template v-else>
-      ${icon.variants.line.replace(/\n/g, "\n      ")}
-    </template>
+${branches}
   </svg>
 </template>
 `;
   }
 
-  const resolved = resolveVariantMarkup(icon.variants[variant], defaultStroke);
+  const resolved = resolveVariantMarkup(icon.variants[variant], defaultStroke, undefined, undefined, variant === "colour");
   return `<script setup lang="ts">
 withDefaults(
   defineProps<{
@@ -274,23 +262,50 @@ export function buildCssToken(
   opts: ExportOptions = {},
 ): string {
   const strokeWidth = opts.strokeWidth ?? 1.75;
-  const resolved = resolveVariantMarkup(icon.variants[variant], strokeWidth, "#000000")
+  const isColour = variant === "colour";
+  const resolved = resolveVariantMarkup(
+    icon.variants[variant],
+    strokeWidth,
+    isColour ? undefined : "#000000",
+    opts.brandPalette,
+    isColour,
+  )
     .replace(/\s+/g, " ")
     .trim();
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' color='#000000'>${resolved}</svg>`;
+  const svg = isColour
+    ? `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'>${resolved}</svg>`
+    : `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' color='#000000'>${resolved}</svg>`;
   const encoded = encodeURIComponent(svg)
     .replace(/'/g, "%27")
     .replace(/"/g, "%22")
     .replace(/%20/g, " ");
-  const tokenName = `--pebble-icon-${icon.id}`;
+  const tokenName = `--pebble-icon-${icon.id}-${variant}`;
+  const size = opts.size ?? 24;
+
+  if (isColour) {
+    return `:root {
+  ${tokenName}: url("data:image/svg+xml,${encoded}");
+}
+
+.pebble-icon-${icon.id}-${variant} {
+  display: inline-block;
+  width: ${size}px;
+  height: ${size}px;
+  background-image: var(${tokenName});
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+}`;
+  }
+
   return `:root {
   ${tokenName}: url("data:image/svg+xml,${encoded}");
 }
 
-.pebble-icon-${icon.id} {
+.pebble-icon-${icon.id}-${variant} {
   display: inline-block;
-  width: ${opts.size ?? 24}px;
-  height: ${opts.size ?? 24}px;
+  width: ${size}px;
+  height: ${size}px;
   background-color: currentColor;
   -webkit-mask-image: var(${tokenName});
   mask-image: var(${tokenName});

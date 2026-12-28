@@ -1,39 +1,44 @@
 <p align="center">
-  <img src="./assets/banner.png" width="100%" alt="Pebblicons: A growing library of rounded icons in four synchronized styles" />
+  <img src="./assets/banner.png" width="100%" alt="Pebblicons: 1,000+ rounded icons in six synchronized styles" />
 </p>
 
 <p align="center">
   <a href="#quick-start"><img src="https://img.shields.io/badge/Quick%20Start-0B7A6E?style=flat&logo=vite&logoColor=white" alt="Quick Start" /></a>
   <a href="#cli-usage"><img src="https://img.shields.io/badge/CLI%20Usage-161616?style=flat&logo=gnubash&logoColor=white" alt="CLI Usage" /></a>
+  <a href="./docs/storyboard/STORYBOARD.md"><img src="https://img.shields.io/badge/Storyboard-3F3F3C?style=flat&logo=figma&logoColor=white" alt="Storyboard" /></a>
   <a href="./CONTRIBUTING.md"><img src="https://img.shields.io/badge/Contributing-595854?style=flat&logo=opensourceinitiative&logoColor=white" alt="Contributing" /></a>
 </p>
 
-Pebblicons is an actively growing, free open-source library of **rounded icons** where every icon ships in **four matched weights** (`Solid`, `Hybrid`, `Bulk`, and `Line`). Swap styles between active tabs, muted navigation, badges, and empty states without mixing incompatible icon packs, then test and export everything from the built-in browser studio or CLI.
+Pebblicons is an open-source library of **1,150+ rounded icons** where every icon ships in **six matched styles** (`Line`, `Solid`, `Two-tone`, `Colour`, `Hybrid`, and `Bulk`). Swap styles between navigation, badges, empty states, and vibrant accents without mixing incompatible icon packs, then inspect, compare, and export everything from the built-in browser studio or CLI.
 
 > **Actively growing:** New icons, categories, and brand marks are being added regularly. You can also build matching custom icons offline anytime inside the local studio.
 
 ## Preview
 
-![Four synchronized Pebblicons styles and multi-color brand marks across light and dark surfaces](./assets/showcase-styles.png)
+![Six synchronized Pebblicons styles, vibrant colour icons, and dark-mode brand marks](./assets/showcase-styles.png)
 
-![Pebblicons browser foundry for browsing, previewing, and exporting icons](./assets/showcase-foundry.png)
+![Pebblicons browser catalog for searching, comparing, and exporting 1,152 rounded icons](./assets/showcase-foundry.png)
 
-## Four synchronized styles
+See the [Visual Storyboard (v0.2)](./docs/storyboard/STORYBOARD.md) for all 5 high-DPI interface frames and the `v0.1` vs `v0.2` comparison.
+
+## Six synchronized styles
 
 | Style | Visual weight | Best for |
 | :--- | :--- | :--- |
+| `Line` | Clean rounded outline with adjustable stroke (`1.25px` to `2.25px`) | Default UI navigation, forms, airy editorial layouts |
 | `Solid` | Filled silhouette with crisp negative-space cutouts | Compact `16px` status badges, dense tables, primary actions |
-| `Hybrid` | Bold solid body paired with a soft tonal accent | Default UI icons, active navigation items, balanced Light/Dark contrast |
-| `Bulk` | Calm tonal base anchored by a solid focal shape | Empty states, onboarding cards, soft button groups |
-| `Line` | Clean rounded outline with adjustable stroke (`1.25px` to `2.25px`) | Inactive navigation, forms, airy editorial layouts |
+| `Two-tone` | Soft translucent fill paired with rounded outline | Balanced depth on light and dark cards |
+| `Colour` | Vibrant multi-shade semantic colour palette | Feature cards, onboarding, expressive categories |
+| `Hybrid` | Bold solid body paired with a soft tonal accent | Active navigation items, balanced Light/Dark contrast |
+| `Bulk` | Calm tonal base anchored by a solid focal shape | Empty states, soft button groups, muted UI cues |
 
 ## What you get
 
-- **Growing library, 4 matched variants per icon:** Covers interface, communication, files, media, security, commerce, developer tools, and status symbols on one consistent `24x24` rounded grid, with new icons added continuously.
+- **1,150+ icons, 6 matched variants per icon:** Spans 23 categories including actions, arrows, interface, communication, files, media, security, people, commerce, finance, development, devices, editor, time, maps, weather, food, health, buildings, sports, animals, and brands on one consistent `24x24` rounded grid.
 - **Multi-color brand marks:** Includes popular social and web marks (`github`, `google`, `figma`, `slack`, `instagram`, `discord`, `youtube`, `spotify`, `stripe`, `vercel`, `notion`, `linear`, and more). Official multi-color palettes adapt automatically for dark and monochrome themes.
 - **Light and Dark UI stress tester:** Preview icons inside realistic `#FFFFFF` and `#0D1117` app shells at `16px`, `18px`, and `20px` before copying them into your app.
 - **One-click exports:** Copy or download raw SVG, typed React TSX (`variant` prop or single), Vue 3 SFC, CSS mask tokens, or PNG (`64px` to `512px`).
-- **Offline icon studio & QA linter:** Build custom matching icons locally from a single `PebbleSpec` definition (`1 -> 4` styles), trace reference images, and validate bounds automatically.
+- **Offline icon studio & QA linter:** Build custom matching icons locally from a single `PebbleSpec` definition (`1 -> 6` styles), trace reference images, and validate bounds automatically.
 
 ## Quick start
 

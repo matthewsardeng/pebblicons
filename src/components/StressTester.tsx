@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { ColorMode, IconDefinition, IconVariant } from "../types/icon";
+import { ALL_VARIANTS, type ColorMode, type IconDefinition, type IconVariant } from "../types/icon";
 import { resolveDisplayColor, resolveIconVars } from "./IconGrid";
 import { PebbleGlyph } from "./PebbleGlyph";
 
@@ -67,7 +67,7 @@ function ShellPreview({
   return (
     <div
       className="rounded-md border overflow-hidden"
-      style={{ backgroundColor: bg, borderColor: border, color: ink }}
+      style={{ backgroundColor: bg, borderColor: border, color: ink, ["--pebble-cut" as string]: bg }}
     >
       {/* Top Navbar */}
       <div
@@ -168,7 +168,7 @@ function ShellPreview({
               style={{ borderColor: border, backgroundColor: subtle }}
             >
               {renderGlyph("check-circle", previewSize)}
-              <span>All 4 style variants passed optical contrast checks.</span>
+              <span>All 6 style variants passed optical contrast checks.</span>
             </div>
             <div
               className="flex items-center gap-2.5 rounded border px-3 py-2 text-xs"
@@ -270,7 +270,7 @@ export function StressTester({
   };
 
   return (
-    <div className="p-4 sm:p-6 space-y-5 max-w-[1440px] mx-auto">
+    <div className="wrap py-5 space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3 border-b pb-4" style={{ borderColor: "var(--line)" }}>
         <div className="space-y-1">
           <p className="font-mono text-xs uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
@@ -308,19 +308,18 @@ export function StressTester({
           </div>
 
           {/* Style Switcher */}
-          <div className="flex items-center gap-1" role="group" aria-label="Stress tester style switcher">
-            {(["solid", "hybrid", "bulk", "line"] as const).map((v) => {
+          <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Stress tester style switcher">
+            {ALL_VARIANTS.map((v) => {
               const active = variant === v;
               return (
                 <button
                   key={v}
                   type="button"
                   onClick={() => onVariantChange(v)}
-                  className="min-h-[34px] rounded border px-3 font-mono text-xs capitalize cursor-pointer"
+                  className="min-h-[34px] rounded-full px-3 font-mono text-xs capitalize cursor-pointer"
                   style={{
-                    borderColor: active ? "var(--ink)" : "var(--line)",
-                    backgroundColor: active ? "var(--ink)" : "var(--surface)",
-                    color: active ? "var(--bg)" : "var(--ink-secondary)",
+                    backgroundColor: active ? "var(--pill)" : "var(--card)",
+                    color: active ? "var(--pill-ink)" : "var(--muted)",
                   }}
                 >
                   {v}
@@ -344,7 +343,7 @@ export function StressTester({
             id="stress-drop-select"
             value={dropIconId}
             onChange={(e) => setDropIconId(e.target.value)}
-            className="min-h-[34px] rounded border px-2.5 text-xs font-mono"
+            className="h-[34px] rounded border px-2.5 py-0 text-xs font-mono leading-normal"
             style={{ borderColor: "var(--line-strong)", backgroundColor: "var(--surface)", color: "var(--ink)" }}
           >
             {icons.map((ic) => (

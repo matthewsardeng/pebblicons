@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { memo, type CSSProperties } from "react";
 import type { ColorMode, IconDefinition, IconVariant } from "../types/icon";
 import { PebbleGlyph } from "./PebbleGlyph";
 
@@ -9,8 +9,8 @@ export function resolveDisplayColor(
   darkMode: boolean,
 ): string {
   if (colorMode === "brand" && icon.brandColor) {
-    if (darkMode && icon.brandColor.toLowerCase() === "#0f172a") return "#F8FAFC";
-    if (darkMode && icon.brandColor.toLowerCase() === "#181717") return "#F0F6FC";
+    if (darkMode && icon.brandColor.toLowerCase() === "#0f172a") return "#F2F2EF";
+    if (darkMode && icon.brandColor.toLowerCase() === "#181717") return "#F2F2EF";
     return icon.brandColor;
   }
   if (colorMode === "accent") {
@@ -19,13 +19,9 @@ export function resolveDisplayColor(
   if (colorMode === "multi") {
     return darkMode ? icon.multiColor.dark : icon.multiColor.light;
   }
-  return darkMode ? "#F8FAFC" : "#0F172A";
+  return darkMode ? "#F2F2EF" : "#0B0B0B";
 }
 
-/**
- * Returns inline CSS custom properties enabling true multi-color brand marks
- * (Google, Figma, Slack, Instagram) when Brand or Multi color mode is active.
- */
 export function resolveIconVars(
   icon: IconDefinition,
   colorMode: ColorMode,
@@ -36,10 +32,8 @@ export function resolveIconVars(
   if (colorMode !== "brand" && colorMode !== "multi" && !forceBrand) return {};
   const vars: Record<string, string> = {};
   for (const [key, value] of Object.entries(icon.brandPalette)) {
-    if (darkMode && value.toLowerCase() === "#0f172a") {
-      vars[key] = "#F8FAFC";
-    } else if (darkMode && value.toLowerCase() === "#181717") {
-      vars[key] = "#F0F6FC";
+    if (darkMode && (value.toLowerCase() === "#0f172a" || value.toLowerCase() === "#181717")) {
+      vars[key] = "#F2F2EF";
     } else {
       vars[key] = value;
     }
@@ -50,107 +44,79 @@ export function resolveIconVars(
 interface IconGridProps {
   icons: IconDefinition[];
   variant: IconVariant;
-  colorMode: ColorMode;
-  accentHex: string;
   darkMode: boolean;
-  size: number;
-  showGrid: boolean;
-  pinnedIds: Set<string>;
+  searchQuery: string;
   onSelectIcon: (icon: IconDefinition, trigger: HTMLButtonElement) => void;
-  onTogglePin: (iconId: string) => void;
   onClearFilters: () => void;
 }
 
-export function IconGrid({
+export const IconGrid = memo(function IconGrid({
   icons,
   variant,
-  colorMode,
-  accentHex,
   darkMode,
-  size,
-  showGrid,
-  pinnedIds,
+  searchQuery,
   onSelectIcon,
-  onTogglePin,
   onClearFilters,
 }: IconGridProps) {
   if (icons.length === 0) {
     return (
-      <div
-        className="rounded-md border border-dashed p-12 text-center space-y-2"
-        style={{ borderColor: "var(--line-strong)", backgroundColor: "var(--surface)" }}
-      >
-        <p className="text-sm font-semibold">No matching icons</p>
-        <p className="text-xs" style={{ color: "var(--ink-muted)" }}>
-          Try a broader keyword or clear the active category filter.
+      <div className="py-20 text-center space-y-3">
+        <div
+          className="mx-auto flex h-14 w-14 items-center justify-center rounded-[16px]"
+          style={{ backgroundColor: "var(--card)", color: "var(--muted)" }}
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M16.5 16.5L20.5 20.5" />
+          </svg>
+        </div>
+        <p className="text-[16px] font-semibold">
+          {searchQuery ? `No icons match "${searchQuery}"` : "No icons in this category"}
+        </p>
+        <p className="text-[14px]" style={{ color: "var(--muted)" }}>
+          Try a simpler word, like "clock", "mail", or "arrow".
         </p>
         <button
           type="button"
           onClick={onClearFilters}
-          className="mt-2 min-h-[36px] rounded border px-3 text-xs font-medium cursor-pointer"
-          style={{ borderColor: "var(--line-strong)", color: "var(--ink)" }}
+          className="pill pill-soft mt-2 h-10 px-4"
         >
-          Reset filters
+          Clear search
         </button>
       </div>
     );
   }
 
+  const isColour = variant === "colour";
+  const defaultInk = darkMode ? "#F2F2EF" : "#0B0B0B";
+
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 xl:grid-cols-7 gap-2.5">
+    <div
+      className="icon-grid mt-2.5"
+      role="list"
+      style={{ color: isColour ? defaultInk : `var(--pebble-icon-color, ${defaultInk})` }}
+    >
       {icons.map((icon) => {
-        const iconColor = resolveDisplayColor(icon, colorMode, accentHex, darkMode);
-        const isPinned = pinnedIds.has(icon.id);
+        const needsOverride = icon.isBrand && isColour && Boolean(icon.brandPalette);
         return (
-          <div key={icon.id} className="group relative">
-            <button
-              type="button"
-              onClick={(e) => onSelectIcon(icon, e.currentTarget)}
-              className="icon-card w-full flex flex-col items-center justify-center gap-2.5 rounded-md border px-3 pt-6 pb-3 min-h-[106px] transition-colors cursor-pointer"
-              style={{
-                borderColor: isPinned ? "var(--accent)" : "var(--line)",
-                backgroundColor: "var(--surface)",
-              }}
-              aria-label={`Inspect ${icon.name} icon`}
+          <button
+            key={icon.id}
+            type="button"
+            role="listitem"
+            onClick={(e) => onSelectIcon(icon, e.currentTarget)}
+            className="cell"
+            aria-label={`Inspect ${icon.name} icon`}
+          >
+            <span
+              className="pebble-svg inline-flex h-[26px] w-[26px] shrink-0 items-center justify-center"
+              style={needsOverride ? resolveIconVars(icon, "brand", darkMode) : undefined}
             >
-              <span
-                className={`pebble-svg inline-flex items-center justify-center ${showGrid ? "grid-overlay-24" : ""}`}
-                style={{
-                  width: `${size}px`,
-                  height: `${size}px`,
-                  color: iconColor,
-                  ...resolveIconVars(icon, colorMode, darkMode),
-                }}
-              >
-                <PebbleGlyph markup={icon.variants[variant]} />
-              </span>
-              <span
-                className="font-mono text-xs truncate max-w-full"
-                style={{ color: "var(--ink-secondary)" }}
-              >
-                {icon.name}
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onTogglePin(icon.id);
-              }}
-              aria-pressed={isPinned}
-              title={isPinned ? "Unpin from UI Stress Tester" : "Pin to UI Stress Tester"}
-              className={`absolute top-1.5 right-1.5 rounded border px-1.5 py-0.5 font-mono text-xs transition-opacity cursor-pointer ${isPinned ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100"}`}
-              style={{
-                borderColor: isPinned ? "var(--accent)" : "var(--line)",
-                backgroundColor: isPinned ? "var(--accent)" : "var(--surface)",
-                color: isPinned ? "var(--accent-ink)" : "var(--ink-muted)",
-              }}
-            >
-              {isPinned ? "Pinned" : "Pin"}
-            </button>
-          </div>
+              <PebbleGlyph markup={icon.variants[variant]} />
+            </span>
+            <span className="cell-label">{icon.id}</span>
+          </button>
         );
       })}
     </div>
   );
-}
+});
