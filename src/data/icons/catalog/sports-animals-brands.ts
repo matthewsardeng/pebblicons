@@ -16,8 +16,8 @@ const SPORTS_GAMES: IconDefinition[] = [
     purpose: "Achievement, award, or leaderboard winner",
     hue: "amber",
     body: "M6.8 4H17.2V10.4C17.2 13.4 14.9 15.6 12 15.6C9.1 15.6 6.8 13.4 6.8 10.4V4Z",
-    secondary: '<rect x="8.2" y="18.2" width="7.6" height="2.4" rx="1.2" fill="currentColor" />',
-    outline: `<path d="M7 4.2H17V10.2C17 13.1 14.8 15.2 12 15.2C9.2 15.2 7 13.1 7 10.2V4.2ZM7 6.2H4.2V8.6C4.2 10.4 5.4 11.6 7 11.6M17 6.2H19.8V8.6C19.8 10.4 18.6 11.6 17 11.6M12 15.2V19.6M8.6 19.6H15.4" ${S} />`,
+    secondary: '<path d="M6.8 6.2H4.8C3.8 6.2 3.2 7 3.2 8C3.2 10 4.6 11.4 7 11.4M17.2 6.2H19.2C20.2 6.2 20.8 7 20.8 8C20.8 10 19.4 11.4 17 11.4M12 15.2V19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" /><rect x="7.8" y="18.2" width="8.4" height="2.4" rx="1.2" fill="currentColor" />',
+    outline: `<path d="M7 4.2H17V10.2C17 13.1 14.8 15.2 12 15.2C9.2 15.2 7 13.1 7 10.2V4.2ZM7 6.2H4.8C3.8 6.2 3.2 7 3.2 8C3.2 10 4.6 11.4 7 11.4M17 6.2H19.2C20.2 6.2 20.8 7 20.8 8C20.8 10 19.4 11.4 17 11.4M12 15.2V19.6M8.2 19.6H15.8" ${S} />`,
   }),
   buildIconFromRecipe({
     id: "medal",
@@ -27,8 +27,9 @@ const SPORTS_GAMES: IconDefinition[] = [
     purpose: "Ranked medal or milestone reward",
     hue: "amber",
     body: circleHolePath(12, 14.6, 5.6),
-    secondary: '<path d="M7.6 3.6L10.6 9.4M16.4 3.6L13.4 9.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />',
-    outline: `<circle cx="12" cy="14.6" r="5.4" ${S} /><path d="M7.4 3.6L10.4 9.4M16.6 3.6L13.6 9.4M12 12.2V17" ${S} />`,
+    secondary: '<path d="M7.6 3.6L10.4 9M16.4 3.6L13.6 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />',
+    detail: '<circle cx="12" cy="14.6" r="1.8" fill="currentColor" />',
+    outline: `<circle cx="12" cy="14.6" r="5.4" ${S} /><path d="M7.6 3.6L10.4 9M16.4 3.6L13.6 9" ${S} /><circle cx="12" cy="14.6" r="1.6" ${S} />`,
   }),
   buildIconFromRecipe({
     id: "award",
@@ -60,8 +61,9 @@ const SPORTS_GAMES: IconDefinition[] = [
     purpose: "Fitness, workout, or gym activity",
     hue: "slate",
     bodyMarkup:
-      '<rect x="4" y="7.4" width="3.4" height="9.2" rx="1.4" fill="currentColor" /><rect x="16.6" y="7.4" width="3.4" height="9.2" rx="1.4" fill="currentColor" /><rect x="7.4" y="10.8" width="9.2" height="2.4" rx="1.2" fill="currentColor" />',
-    outline: `<rect x="4.2" y="7.6" width="3.2" height="8.8" rx="1.2" ${S} /><rect x="16.6" y="7.6" width="3.2" height="8.8" rx="1.2" ${S} /><path d="M7.4 12H16.6M2.4 10V14M21.6 10V14" ${S} />`,
+      '<rect x="4.4" y="7.4" width="3.4" height="9.2" rx="1.4" fill="currentColor" /><rect x="16.2" y="7.4" width="3.4" height="9.2" rx="1.4" fill="currentColor" />',
+    secondary: '<rect x="7.4" y="10.8" width="9.2" height="2.4" rx="1.2" fill="currentColor" /><path d="M2.6 10V14M21.4 10V14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />',
+    outline: `<rect x="4.4" y="7.6" width="3.2" height="8.8" rx="1.2" ${S} /><rect x="16.4" y="7.6" width="3.2" height="8.8" rx="1.2" ${S} /><path d="M7.6 12H16.4M2.6 10V14M21.4 10V14" ${S} />`,
   }),
   buildIconFromRecipe({
     id: "puzzle",
@@ -113,6 +115,7 @@ const SPORTS_GAMES: IconDefinition[] = [
     purpose: "Event or celebration balloon",
     hue: "pink",
     body: "M12 3.2C8 3.2 5.4 6.2 5.4 10C5.4 13.8 8.4 16.4 12 16.4C15.6 16.4 18.6 13.8 18.6 10C18.6 6.2 16 3.2 12 3.2Z",
+    secondary: '<path d="M12 16.4C12 18.2 10.6 19.2 11.4 20.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />',
     outline: `<path d="M12 3.4C8.2 3.4 5.6 6.3 5.6 10C5.6 13.6 8.5 16.2 12 16.2C15.5 16.2 18.4 13.6 18.4 10C18.4 6.3 15.8 3.4 12 3.4ZM12 16.2C12 18.2 10.6 19.2 11.4 20.8" ${S} />`,
   }),
   buildIconFromRecipe({
@@ -161,6 +164,7 @@ const ANIMALS: IconDefinition[] = [
     purpose: "Bird or wildlife icon",
     hue: "sky",
     body: "M4.6 16.4C4.6 11.4 8.2 7.2 13 6.2C15.8 5.6 18 7.2 18.4 9.8L21 11.2L18.2 12.6C17.2 16.8 13.8 19.6 9.2 19.6H4.6V16.4Z",
+    detail: '<circle cx="14.6" cy="9.8" r="1.1" fill="currentColor" />',
     outline: `<path d="M4.8 16.4C4.8 11.6 8.2 7.4 13 6.4C15.6 5.8 17.8 7.4 18.2 9.8L20.8 11.2L18 12.6C17 16.6 13.8 19.4 9.4 19.4H4.8V16.4Z" ${S} /><circle cx="14.6" cy="9.8" r="0.9" fill="currentColor" />`,
   }),
   buildIconFromRecipe({
@@ -193,6 +197,7 @@ const ANIMALS: IconDefinition[] = [
     purpose: "Nature, transformation, or insect icon",
     hue: "violet",
     body: "M12 10.6C9.6 5.6 4 4.2 3.4 8.8C3 11.8 6 13.6 9.4 13.2C6.4 14.2 5.4 17.6 7.8 19.4C9.8 20.8 11.6 18.4 12 15.6C12.4 18.4 14.2 20.8 16.2 19.4C18.6 17.6 17.6 14.2 14.6 13.2C18 13.6 21 11.8 20.6 8.8C20 4.2 14.4 5.6 12 10.6Z",
+    detail: '<path d="M12 7.2V18.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />',
     outline: `<path d="M12 6.8V18.8M12 10.6C9.6 5.8 4.2 4.4 3.6 8.8C3.2 11.6 6 13.4 9.4 13C6.6 14 5.6 17.4 7.8 19C9.8 20.4 11.6 18.2 12 15.6M12 10.6C14.4 5.8 19.8 4.4 20.4 8.8C20.8 11.6 18 13.4 14.6 13C17.4 14 18.4 17.4 16.2 19C14.2 20.4 12.4 18.2 12 15.6" ${S} />`,
   }),
   buildIconFromRecipe({

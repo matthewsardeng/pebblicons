@@ -99,7 +99,7 @@ const RAW_INTERFACE_ICONS: LegacyIcon4[] = [
     variants: {
       solid: `<path d="M5 12.6L9.6 17.2L19 7.2" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />`,
       hybrid: `<path d="M5 12.6L9.6 17.2" stroke="currentColor" stroke-opacity="0.34" stroke-width="3.2" stroke-linecap="round" fill="none" /><path d="M10.4 16.4L19 7.2" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none" />`,
-      bulk: `<rect x="3" y="3" width="18" height="18" rx="6" fill="currentColor" fill-opacity="0.30" /><path d="M7.6 12.3L10.6 15.3L16.4 9.1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />`,
+      bulk: `<path d="M5 12.6L9.6 17.2L19 7.2" fill="none" stroke="currentColor" stroke-opacity="0.30" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" /><path d="M5 12.6L9.6 17.2L19 7.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />`,
       line: `<path d="M4.8 12.4L9.2 16.8" ${S} /><path d="M11.1 14.8L19.2 6.8" ${S} />`,
     },
   },
@@ -155,7 +155,7 @@ const RAW_INTERFACE_ICONS: LegacyIcon4[] = [
     variants: {
       solid: `<path d="M6.6 17.4L15.4 8.6" stroke="currentColor" stroke-width="3" stroke-linecap="round" /><path d="M9.4 6.2H17.8V14.6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />`,
       hybrid: `<path d="M6.4 17.6L14.2 9.8" stroke="currentColor" stroke-opacity="0.34" stroke-width="3" stroke-linecap="round" /><path d="M9.4 6.2H17.8V14.6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />`,
-      bulk: `<rect x="3" y="3" width="18" height="18" rx="6" fill="currentColor" fill-opacity="0.30" /><path d="M8.6 15.4L15.2 8.8M10.4 8.4H15.6V13.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />`,
+      bulk: `<path d="M6.6 17.4L17.2 6.8M9.4 6.2H17.8V14.6" fill="none" stroke="currentColor" stroke-opacity="0.30" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M6.6 17.4L17.2 6.8M9.4 6.2H17.8V14.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />`,
       line: `<path d="M6.6 17.4L13.8 10.2" ${S} /><path d="M9.6 6.2H17.8V14.4" ${S} />`,
     },
   },
@@ -253,7 +253,7 @@ const RAW_INTERFACE_ICONS: LegacyIcon4[] = [
     variants: {
       solid: `<path d="M4 9.5V6.5C4 5.1 5.1 4 6.5 4H9.5M14.5 4H17.5C18.9 4 20 5.1 20 6.5V9.5M20 14.5V17.5C20 18.9 18.9 20 17.5 20H14.5M9.5 20H6.5C5.1 20 4 18.9 4 17.5V14.5" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" />`,
       hybrid: `<rect x="7.5" y="7.5" width="9" height="9" rx="3" fill="currentColor" fill-opacity="0.34" /><path d="M4 9.5V6.5C4 5.1 5.1 4 6.5 4H9.5M14.5 4H17.5C18.9 4 20 5.1 20 6.5V9.5M20 14.5V17.5C20 18.9 18.9 20 17.5 20H14.5M9.5 20H6.5C5.1 20 4 18.9 4 17.5V14.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />`,
-      bulk: `<rect x="3" y="3" width="18" height="18" rx="5.5" fill="currentColor" fill-opacity="0.30" /><path d="M7.5 10V7.5H10M14 7.5H16.5V10M16.5 14V16.5H14M10 16.5H7.5V14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />`,
+      bulk: `<path d="M4 9.5V6.5C4 5.1 5.1 4 6.5 4H9.5M14.5 4H17.5C18.9 4 20 5.1 20 6.5V9.5M20 14.5V17.5C20 18.9 18.9 20 17.5 20H14.5M9.5 20H6.5C5.1 20 4 18.9 4 17.5V14.5" fill="none" stroke="currentColor" stroke-opacity="0.30" stroke-width="4.8" stroke-linecap="round" /><path d="M4 9.5V6.5C4 5.1 5.1 4 6.5 4H9.5M14.5 4H17.5C18.9 4 20 5.1 20 6.5V9.5M20 14.5V17.5C20 18.9 18.9 20 17.5 20H14.5M9.5 20H6.5C5.1 20 4 18.9 4 17.5V14.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />`,
       line: `<path d="M4.2 9.4V6.8C4.2 5.4 5.4 4.2 6.8 4.2H9.4M14.6 4.2H17.2C18.6 4.2 19.8 5.4 19.8 6.8V9.4M19.8 14.6V17.2C19.8 18.6 18.6 19.8 17.2 19.8H14.6M9.4 19.8H6.8C5.4 19.8 4.2 18.6 4.2 17.2V14.6" ${S} />`,
     },
   },
@@ -281,7 +281,7 @@ const RAW_INTERFACE_ICONS: LegacyIcon4[] = [
     variants: {
       solid: `<path d="M16.6 5.4A2.4 2.4 0 0 0 14.2 7.8V16.2A2.4 2.4 0 1 0 16.6 13.8H7.4A2.4 2.4 0 1 0 9.8 16.2V7.8A2.4 2.4 0 1 0 7.4 10.2H16.6A2.4 2.4 0 0 0 16.6 5.4Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />`,
       hybrid: `<rect x="9.3" y="9.3" width="5.4" height="5.4" rx="1.6" fill="currentColor" fill-opacity="0.34" /><path d="M16.6 5.4A2.4 2.4 0 0 0 14.2 7.8V16.2A2.4 2.4 0 1 0 16.6 13.8H7.4A2.4 2.4 0 1 0 9.8 16.2V7.8A2.4 2.4 0 1 0 7.4 10.2H16.6A2.4 2.4 0 0 0 16.6 5.4Z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" />`,
-      bulk: `<rect x="3" y="3" width="18" height="18" rx="5.5" fill="currentColor" fill-opacity="0.30" /><path d="M15.2 6.8A1.8 1.8 0 0 0 13.4 8.6V15.4A1.8 1.8 0 1 0 15.2 13.6H8.8A1.8 1.8 0 1 0 10.6 15.4V8.6A1.8 1.8 0 1 0 8.8 10.4H15.2A1.8 1.8 0 0 0 15.2 6.8Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />`,
+      bulk: `<path d="M16.6 5.4A2.4 2.4 0 0 0 14.2 7.8V16.2A2.4 2.4 0 1 0 16.6 13.8H7.4A2.4 2.4 0 1 0 9.8 16.2V7.8A2.4 2.4 0 1 0 7.4 10.2H16.6A2.4 2.4 0 0 0 16.6 5.4Z" fill="none" stroke="currentColor" stroke-opacity="0.30" stroke-width="4.6" stroke-linejoin="round" /><path d="M16.6 5.4A2.4 2.4 0 0 0 14.2 7.8V16.2A2.4 2.4 0 1 0 16.6 13.8H7.4A2.4 2.4 0 1 0 9.8 16.2V7.8A2.4 2.4 0 1 0 7.4 10.2H16.6A2.4 2.4 0 0 0 16.6 5.4Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" />`,
       line: `<path d="M16.6 5.4A2.4 2.4 0 0 0 14.2 7.8V16.2A2.4 2.4 0 1 0 16.6 13.8H7.4A2.4 2.4 0 1 0 9.8 16.2V7.8A2.4 2.4 0 1 0 7.4 10.2H16.6A2.4 2.4 0 0 0 16.6 5.4Z" ${S} />`,
     },
   },

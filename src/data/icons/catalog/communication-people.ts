@@ -194,7 +194,8 @@ const PEOPLE_CRAFTED: IconDefinition[] = [
     tags: ["reading", "vision", "specs", "nerd"],
     purpose: "Reading mode or eyewear icon",
     hue: "slate",
-    body: `${circleHolePath(7, 13.4, 3.8)} ${circleHolePath(17, 13.4, 3.8)}`,
+    body: `${circleHolePath(7, 13.4, 3.4)} ${circleHolePath(17, 13.4, 3.4)}`,
+    secondary: '<circle cx="7" cy="13.4" r="3.4" stroke="currentColor" stroke-width="1.9" fill="none" /><circle cx="17" cy="13.4" r="3.4" stroke="currentColor" stroke-width="1.9" fill="none" /><path d="M10.4 13.4H13.6M3.8 12.2L5.6 6.8H7.8M20.2 12.2L18.4 6.8H16.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" />',
     outline: `<circle cx="7" cy="13.4" r="3.4" ${S} /><circle cx="17" cy="13.4" r="3.4" ${S} /><path d="M10.4 13.4H13.6M3.8 12.2L5.6 6.8H7.8M20.2 12.2L18.4 6.8H16.2" ${S} />`,
   }),
   buildIconFromRecipe({
@@ -205,9 +206,13 @@ const PEOPLE_CRAFTED: IconDefinition[] = [
     purpose: "AI agent, bot, or automation worker",
     hue: "violet",
     body: pillHolePath(4, 7.6, 16, 11.6, 3.6),
-    cutouts: [circleHolePath(9.2, 13.4, 1.4), circleHolePath(14.8, 13.4, 1.4)],
+    cutouts: [
+      circleHolePath(9.2, 12.4, 1.4),
+      circleHolePath(14.8, 12.4, 1.4),
+      pillHolePath(9.4, 15.2, 5.2, 1.6, 0.8),
+    ],
     secondary: '<circle cx="12" cy="4.4" r="1.4" fill="currentColor" /><rect x="11.2" y="5.4" width="1.6" height="2.4" rx="0.8" fill="currentColor" />',
-    outline: `<rect x="4.4" y="7.8" width="15.2" height="11.2" rx="3.4" ${S} /><path d="M12 7.8V5.2M9.6 15.8H14.4" ${S} /><circle cx="12" cy="4" r="1.1" ${S} /><circle cx="9.2" cy="12.6" r="1.1" fill="currentColor" /><circle cx="14.8" cy="12.6" r="1.1" fill="currentColor" />`,
+    outline: `<rect x="4.4" y="7.8" width="15.2" height="11.2" rx="3.4" ${S} /><path d="M12 7.8V5.2M9.6 15.8H14.4" ${S} /><circle cx="12" cy="4" r="1.1" ${S} /><circle cx="9.2" cy="12.4" r="1.1" fill="currentColor" /><circle cx="14.8" cy="12.4" r="1.1" fill="currentColor" />`,
   }),
   buildIconFromRecipe({
     id: "ghost",

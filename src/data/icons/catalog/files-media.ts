@@ -170,8 +170,13 @@ const MEDIA_CRAFTED: IconDefinition[] = [
     body: "M12 3.2C7.1 3.2 3.2 7.1 3.2 12C3.2 16.9 7.1 20.8 12 20.8C13.6 20.8 14.8 19.6 14.8 18C14.8 17.2 14.5 16.5 14 16C13.5 15.5 13.8 14.6 14.6 14.6H17.2C19.2 14.6 20.8 13 20.8 11C20.8 6.6 16.9 3.2 12 3.2Z",
     colourCustom:
       '<path fill="#DDD6FE" d="M12 3.2C7.1 3.2 3.2 7.1 3.2 12C3.2 16.9 7.1 20.8 12 20.8C13.6 20.8 14.8 19.6 14.8 18C14.8 17.2 14.5 16.5 14 16C13.5 15.5 13.8 14.6 14.6 14.6H17.2C19.2 14.6 20.8 13 20.8 11C20.8 6.6 16.9 3.2 12 3.2Z" /><circle cx="8" cy="11.4" r="1.5" fill="#EF4444" /><circle cx="10.4" cy="7.6" r="1.5" fill="#F59E0B" /><circle cx="15" cy="7.8" r="1.5" fill="#22C55E" /><circle cx="16.8" cy="11.4" r="1.4" fill="#3B82F6" />',
-    cutouts: [circleHolePath(8, 11.4, 1.3), circleHolePath(10.4, 7.6, 1.3), circleHolePath(15, 7.8, 1.3)],
-    outline: `<path d="M12 3.4C7.2 3.4 3.4 7.2 3.4 12C3.4 16.8 7.2 20.6 12 20.6C13.5 20.6 14.6 19.4 14.6 17.9C14.6 17.2 14.3 16.6 13.8 16.1C13.3 15.5 13.7 14.6 14.5 14.6H17.2C19.1 14.6 20.6 13.1 20.6 11.2C20.6 6.8 16.8 3.4 12 3.4Z" ${S} /><circle cx="8" cy="11.4" r="1.1" fill="currentColor" /><circle cx="10.4" cy="7.6" r="1.1" fill="currentColor" /><circle cx="15" cy="7.8" r="1.1" fill="currentColor" />`,
+    cutouts: [
+      circleHolePath(8, 11.4, 1.3),
+      circleHolePath(10.4, 7.6, 1.3),
+      circleHolePath(15, 7.8, 1.3),
+      circleHolePath(16.8, 11.4, 1.25),
+    ],
+    outline: `<path d="M12 3.4C7.2 3.4 3.4 7.2 3.4 12C3.4 16.8 7.2 20.6 12 20.6C13.5 20.6 14.6 19.4 14.6 17.9C14.6 17.2 14.3 16.6 13.8 16.1C13.3 15.5 13.7 14.6 14.5 14.6H17.2C19.1 14.6 20.6 13.1 20.6 11.2C20.6 6.8 16.8 3.4 12 3.4Z" ${S} /><circle cx="8" cy="11.4" r="1.1" fill="currentColor" /><circle cx="10.4" cy="7.6" r="1.1" fill="currentColor" /><circle cx="15" cy="7.8" r="1.1" fill="currentColor" /><circle cx="16.8" cy="11.4" r="1.1" fill="currentColor" />`,
   }),
   buildIconFromRecipe({
     id: "brush",

@@ -71,7 +71,7 @@ const RAW_COMMERCE_DEV_ICONS: LegacyIcon4[] = [
     variants: {
       solid: `<rect x="3.6" y="11" width="4.4" height="9.4" rx="2.2" fill="currentColor" /><rect x="9.8" y="3.8" width="4.4" height="16.6" rx="2.2" fill="currentColor" /><rect x="16" y="8" width="4.4" height="12.4" rx="2.2" fill="currentColor" />`,
       hybrid: `<rect x="3.6" y="11" width="4.4" height="9.4" rx="2.2" fill="currentColor" fill-opacity="0.34" /><rect x="9.8" y="3.8" width="4.4" height="16.6" rx="2.2" fill="currentColor" /><rect x="16" y="8" width="4.4" height="12.4" rx="2.2" fill="currentColor" fill-opacity="0.34" />`,
-      bulk: `<rect x="3" y="3" width="18" height="18" rx="5.5" fill="currentColor" fill-opacity="0.30" /><rect x="6.5" y="12.4" width="2.8" height="5" rx="1.4" fill="currentColor" /><rect x="10.6" y="6.8" width="2.8" height="10.6" rx="1.4" fill="currentColor" /><rect x="14.7" y="9.8" width="2.8" height="7.6" rx="1.4" fill="currentColor" />`,
+      bulk: `<rect x="3.6" y="11" width="4.4" height="9.4" rx="2.2" fill="currentColor" fill-opacity="0.30" /><rect x="9.8" y="3.8" width="4.4" height="16.6" rx="2.2" fill="currentColor" /><rect x="16" y="8" width="4.4" height="12.4" rx="2.2" fill="currentColor" fill-opacity="0.30" />`,
       line: `<rect x="4" y="11.2" width="3.8" height="9" rx="1.9" ${S} /><rect x="10.1" y="4.2" width="3.8" height="16" rx="1.9" ${S} /><rect x="16.2" y="8.2" width="3.8" height="12" rx="1.9" ${S} />`,
     },
   },
@@ -85,7 +85,7 @@ const RAW_COMMERCE_DEV_ICONS: LegacyIcon4[] = [
     variants: {
       solid: `<path d="M3.8 16.8L9.6 11L13.2 14.6L19.8 7.8M14.8 7.2H20.4V12.8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />`,
       hybrid: `<path d="M3.8 16.8L9.6 11L13.2 14.6" fill="none" stroke="currentColor" stroke-opacity="0.34" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M13.2 14.6L19.8 7.8M14.8 7.2H20.4V12.8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />`,
-      bulk: `<rect x="3" y="3" width="18" height="18" rx="5.5" fill="currentColor" fill-opacity="0.30" /><path d="M6.8 15L10.4 11.4L13 14L17.2 9.4M13.6 9H17.6V13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />`,
+      bulk: `<path d="M3.8 16.8L9.6 11L13.2 14.6L19.8 7.8M14.8 7.2H20.4V12.8" fill="none" stroke="currentColor" stroke-opacity="0.30" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M3.8 16.8L9.6 11L13.2 14.6L19.8 7.8M14.8 7.2H20.4V12.8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />`,
       line: `<path d="M4 16.6L9.6 11L13.2 14.6L19.6 8M14.8 7.4H20V12.6" ${S} />`,
     },
   },

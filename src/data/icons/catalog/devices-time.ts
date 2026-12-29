@@ -232,6 +232,7 @@ const DEVICES_CRAFTED: IconDefinition[] = [
     purpose: "Torch or flashlight toggle",
     hue: "amber",
     body: "M7.2 4.2H16.8V8.4L14.6 11V19.6C14.6 20.2 14 20.8 13.4 20.8H10.6C10 20.8 9.4 20.2 9.4 19.6V11L7.2 8.4V4.2Z",
+    detail: '<path d="M7.8 8.2H16.2M12 13.4V15.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />',
     outline: `<path d="M7.4 4.4H16.6V8.4L14.4 11V19.4C14.4 20 13.9 20.4 13.3 20.4H10.7C10.1 20.4 9.6 20 9.6 19.4V11L7.4 8.4V4.4Z" ${S} /><path d="M7.6 8.2H16.4M12 13.4V15.4" ${S} />`,
   }),
   buildIconFromRecipe({
@@ -290,6 +291,7 @@ const TIME_CRAFTED: IconDefinition[] = [
     purpose: "Pending wait state or duration",
     hue: "amber",
     body: "M6.8 4.4H17.2V7.6L12.8 12L17.2 16.4V19.6H6.8V16.4L11.2 12L6.8 7.6V4.4Z",
+    secondary: '<path d="M5.8 4H18.2M5.8 20H18.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />',
     outline: `<path d="M5.8 4H18.2M5.8 20H18.2M7.2 4V7.4L12 12L16.8 7.4V4M7.2 20V16.6L12 12L16.8 16.6V20" ${S} />`,
   }),
   buildIconFromRecipe({
@@ -310,6 +312,7 @@ const TIME_CRAFTED: IconDefinition[] = [
     purpose: "Morning or sunrise schedule",
     hue: "amber",
     body: "M7 16.8C7 14 9.2 11.8 12 11.8C14.8 11.8 17 14 17 16.8H7Z",
+    secondary: '<path d="M12 4V7.8M9.4 6.4L12 4L14.6 6.4M4.8 10.4L6.2 11.8M19.2 10.4L17.8 11.8M3.4 16.8H20.6M6.4 20H17.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />',
     outline: `<path d="M12 4V7.8M9.4 6.4L12 4L14.6 6.4M4.8 10.4L6.2 11.8M19.2 10.4L17.8 11.8M7.2 16.8C7.2 14.1 9.3 12 12 12C14.7 12 16.8 14.1 16.8 16.8M3.4 16.8H20.6M6.4 20H17.6" ${S} />`,
   }),
   buildIconFromRecipe({
@@ -320,6 +323,7 @@ const TIME_CRAFTED: IconDefinition[] = [
     purpose: "Evening or sunset schedule",
     hue: "orange",
     body: "M7 16.8C7 14 9.2 11.8 12 11.8C14.8 11.8 17 14 17 16.8H7Z",
+    secondary: '<path d="M12 7.8V4M9.4 5.4L12 7.8L14.6 5.4M4.8 10.4L6.2 11.8M19.2 10.4L17.8 11.8M3.4 16.8H20.6M6.4 20H17.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />',
     outline: `<path d="M12 7.8V4M9.4 5.4L12 7.8L14.6 5.4M4.8 10.4L6.2 11.8M19.2 10.4L17.8 11.8M7.2 16.8C7.2 14.1 9.3 12 12 12C14.7 12 16.8 14.1 16.8 16.8M3.4 16.8H20.6M6.4 20H17.6" ${S} />`,
   }),
   ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((h) => composeClockHour(h)),

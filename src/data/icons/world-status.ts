@@ -41,7 +41,7 @@ const RAW_WORLD_STATUS_ICONS: LegacyIcon4[] = [
     purpose: "Select language/region or indicate public web links",
     multiColor: { light: "#0284C7", dark: "#38BDF8" },
     variants: {
-      solid: `<circle cx="12" cy="12" r="9" fill="currentColor" /><ellipse cx="12" cy="12" rx="4.2" ry="9" fill="none" stroke="var(--bg, #ffffff)" stroke-width="1.8" /><path d="M3.4 9.5H20.6M3.4 14.5H20.6" stroke="var(--bg, #ffffff)" stroke-width="1.8" />`,
+      solid: `<circle cx="12" cy="12" r="9" fill="currentColor" /><ellipse cx="12" cy="12" rx="4" ry="8.8" fill="none" stroke="var(--pebble-cut, var(--bg, #FFFFFF))" stroke-width="1.8" /><path d="M3.4 12H20.6" stroke="var(--pebble-cut, var(--bg, #FFFFFF))" stroke-width="1.8" stroke-linecap="round" />`,
       hybrid: `<circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.34" /><ellipse cx="12" cy="12" rx="4" ry="8.4" fill="none" stroke="currentColor" stroke-width="2" /><path d="M3.8 12H20.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />`,
       bulk: `<circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.30" /><ellipse cx="12" cy="12" rx="3.8" ry="8.2" fill="none" stroke="currentColor" stroke-width="2" /><path d="M4.2 12H19.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />`,
       line: `<circle cx="12" cy="12" r="8.6" ${S} /><ellipse cx="12" cy="12" rx="3.8" ry="8.5" ${S} /><path d="M3.6 12H20.4" ${S} />`,
@@ -169,8 +169,8 @@ const RAW_WORLD_STATUS_ICONS: LegacyIcon4[] = [
     variants: {
       solid: `<path fill="currentColor" d="M11 3.2C11.5 7.4 13.6 9.5 17.8 10C13.6 10.5 11.5 12.6 11 16.8C10.5 12.6 8.4 10.5 4.2 10C8.4 9.5 10.5 7.4 11 3.2Z" /><path fill="currentColor" d="M18.2 14.2C18.5 16.3 19.3 17.1 21.4 17.4C19.3 17.7 18.5 18.5 18.2 20.6C17.9 18.5 17.1 17.7 15 17.4C17.1 17.1 17.9 16.3 18.2 14.2Z" />`,
       hybrid: `<path fill="currentColor" d="M11 3.2C11.5 7.4 13.6 9.5 17.8 10C13.6 10.5 11.5 12.6 11 16.8C10.5 12.6 8.4 10.5 4.2 10C8.4 9.5 10.5 7.4 11 3.2Z" /><path fill="currentColor" fill-opacity="0.34" d="M18.2 14.2C18.5 16.3 19.3 17.1 21.4 17.4C19.3 17.7 18.5 18.5 18.2 20.6C17.9 18.5 17.1 17.7 15 17.4C17.1 17.1 17.9 16.3 18.2 14.2Z" />`,
-      bulk: `<rect x="3" y="3" width="18" height="18" rx="6" fill="currentColor" fill-opacity="0.30" /><path fill="currentColor" d="M12 6.2C12.4 9.3 13.7 10.6 16.8 11C13.7 11.4 12.4 12.7 12 15.8C11.6 12.7 10.3 11.4 7.2 11C10.3 10.6 11.6 9.3 12 6.2Z" />`,
-      line: `<path d="M11 3.6C11.4 7.4 13.4 9.4 17.2 9.8C13.4 10.2 11.4 12.2 11 16C10.6 12.2 8.6 10.2 4.8 9.8C8.6 9.4 10.6 7.4 11 3.6Z" ${S} /><path d="M18.2 15V20M15.7 17.5H20.7" ${S} />`,
+      bulk: `<path fill="currentColor" fill-opacity="0.30" d="M11 3.2C11.5 7.4 13.6 9.5 17.8 10C13.6 10.5 11.5 12.6 11 16.8C10.5 12.6 8.4 10.5 4.2 10C8.4 9.5 10.5 7.4 11 3.2Z" /><path fill="currentColor" d="M18.2 14.2C18.5 16.3 19.3 17.1 21.4 17.4C19.3 17.7 18.5 18.5 18.2 20.6C17.9 18.5 17.1 17.7 15 17.4C17.1 17.1 17.9 16.3 18.2 14.2Z" />`,
+      line: `<path d="M11 3.6C11.4 7.4 13.4 9.4 17.2 9.8C13.4 10.2 11.4 12.2 11 16C10.6 12.2 8.6 10.2 4.8 9.8C8.6 9.4 10.6 7.4 11 3.6Z" ${S} /><path d="M18.2 14.8C18.4 16.5 19.2 17.2 20.8 17.5C19.2 17.8 18.4 18.5 18.2 20.2C18 18.5 17.2 17.8 15.6 17.5C17.2 17.2 18 16.5 18.2 14.8Z" ${S} />`,
     },
   },
 ];
