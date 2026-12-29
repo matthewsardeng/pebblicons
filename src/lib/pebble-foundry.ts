@@ -84,6 +84,26 @@ function asSoftFill(markup: string, opacity: string): string {
     .replace(/\bstroke="currentColor"/gi, `stroke="currentColor" stroke-opacity="${opacity}"`);
 }
 
+function asCutout(markup: string, opacity?: string): string {
+  if (!markup) return "";
+  const cleaned = markup.replace(/\s*(?:fill|stroke)-opacity="[^"]+"/gi, "");
+  const fillRep = opacity
+    ? `fill="var(--pebble-cut, var(--bg, #FFFFFF))" fill-opacity="${opacity}"`
+    : 'fill="var(--pebble-cut, var(--bg, #FFFFFF))"';
+  const strokeRep = opacity
+    ? `stroke="var(--pebble-cut, var(--bg, #FFFFFF))" stroke-opacity="${opacity}"`
+    : 'stroke="var(--pebble-cut, var(--bg, #FFFFFF))"';
+  return cleaned
+    .replace(/\bfill="currentColor"/gi, fillRep)
+    .replace(/\bstroke="currentColor"/gi, strokeRep);
+}
+
+function setStrokeWidth(markup: string, width: string): string {
+  return markup
+    .replace(/stroke-width="var\(--pebble-stroke(?:,\s*[\d.]+)?\)"/g, `stroke-width="${width}"`)
+    .replace(/\bstroke-width="[\d.]+"/g, `stroke-width="${width}"`);
+}
+
 /**
  * Compiles a single PebbleRecipe into all 6 synchronized Pebblicons styles.
  */
@@ -104,27 +124,19 @@ export function buildIconFromRecipe(recipe: PebbleRecipe): IconDefinition {
   let bulk: string;
 
   if (recipe.strokeOnly) {
-    solid =
-      recipe.solidOverride ??
-      outline
-        .replace(/stroke-width="var\(--pebble-stroke(?:,\s*[\d.]+)?\)"/g, 'stroke-width="2.75"')
-        .replace(/\bstroke-width="1\.75"/g, 'stroke-width="2.75"');
+    solid = recipe.solidOverride ?? setStrokeWidth(outline, "2.75");
     twoTone =
       recipe.twoToneOverride ??
-      `${outline
-        .replace(/stroke-width="var\(--pebble-stroke(?:,\s*[\d.]+)?\)"/g, 'stroke-width="4.2"')
-        .replace(/stroke="currentColor"/g, 'stroke="currentColor" stroke-opacity="0.20"')}${outline}`;
+      `${setStrokeWidth(outline, "4.2").replace(/stroke="currentColor"/g, 'stroke="currentColor" stroke-opacity="0.20"')}${outline}`;
     hybrid =
       recipe.hybridOverride ??
-      `${outline
-        .replace(/stroke-width="var\(--pebble-stroke(?:,\s*[\d.]+)?\)"/g, 'stroke-width="3.6"')
-        .replace(/stroke="currentColor"/g, 'stroke="currentColor" stroke-opacity="0.34"')}${solid}`;
+      `${setStrokeWidth(outline, "3.6").replace(/stroke="currentColor"/g, 'stroke="currentColor" stroke-opacity="0.34"')}${solid}`;
     bulk =
       recipe.bulkOverride ??
-      `<rect x="3" y="3" width="18" height="18" rx="6" fill="currentColor" fill-opacity="0.30" />${outline.replace(/stroke-width="var\(--pebble-stroke(?:,\s*[\d.]+)?\)"/g, 'stroke-width="2.3"')}`;
+      `${setStrokeWidth(outline, "5").replace(/stroke="currentColor"/g, 'stroke="currentColor" stroke-opacity="0.30"')}${setStrokeWidth(outline, "2.2")}`;
     colour =
       recipe.colourCustom ??
-      `<rect x="3" y="3" width="18" height="18" rx="6" fill="${pal.soft}" />${colourReplace(outline, acc.base, acc.deep)}`;
+      `${colourReplace(setStrokeWidth(outline, "5"), pal.soft, pal.soft)}${colourReplace(setStrokeWidth(outline, "2.2"), acc.base, acc.deep)}`;
   } else {
     const evenOdd =
       body && cutouts.length > 0
@@ -133,7 +145,7 @@ export function buildIconFromRecipe(recipe: PebbleRecipe): IconDefinition {
           ? `<path fill="currentColor" d="${body}" />`
           : bodyMarkup;
 
-    solid = recipe.solidOverride ?? `${evenOdd}${secondary}`;
+    solid = recipe.solidOverride ?? `${evenOdd}${secondary}${detail ? asCutout(detail) : ""}`;
     if (recipe.twoToneOverride) {
       twoTone = recipe.twoToneOverride;
     } else if (body) {
@@ -141,23 +153,23 @@ export function buildIconFromRecipe(recipe: PebbleRecipe): IconDefinition {
     } else if (bodyMarkup) {
       twoTone = `${asSoftFill(bodyMarkup, "0.18")}${outline}`;
     } else {
-      twoTone = `${outline
-        .replace(/stroke-width="var\(--pebble-stroke(?:,\s*[\d.]+)?\)"/g, 'stroke-width="4.2"')
-        .replace(/stroke="currentColor"/g, 'stroke="currentColor" stroke-opacity="0.20"')}${outline}`;
+      twoTone = `${setStrokeWidth(outline, "4.2").replace(/stroke="currentColor"/g, 'stroke="currentColor" stroke-opacity="0.20"')}${outline}`;
     }
 
     if (recipe.hybridOverride) {
       hybrid = recipe.hybridOverride;
+    } else if (secondary && detail) {
+      hybrid = `${evenOdd}${asCutout(detail, "0.78")}${asSoftFill(secondary, "0.34")}`;
     } else if (secondary) {
       hybrid = `${evenOdd}${asSoftFill(secondary, "0.34")}`;
     } else if (detail && /(?:fill|stroke)="currentColor"/.test(detail)) {
-      hybrid = `${body ? `<path fill="currentColor" d="${body}" />` : bodyMarkup}${asSoftFill(detail, "0.34")}`;
+      hybrid = `${evenOdd}${asCutout(detail, "0.72")}`;
     } else if (body && detail) {
       hybrid = `<path fill="currentColor" fill-opacity="0.34" d="${body}" />${detail.replace(/#FFFFFF/g, "currentColor")}`;
     } else if (body) {
       hybrid = `<path fill="currentColor" fill-opacity="0.34" d="${body}" />${evenOdd}`;
     } else {
-      hybrid = `${asSoftFill(bodyMarkup, "0.34")}${outline.replace(/stroke-width="var\(--pebble-stroke(?:,\s*[\d.]+)?\)"/g, 'stroke-width="2.1"')}`;
+      hybrid = `${asSoftFill(bodyMarkup, "0.34")}${setStrokeWidth(outline, "2.1")}`;
     }
 
     if (recipe.bulkOverride) {
@@ -166,8 +178,9 @@ export function buildIconFromRecipe(recipe: PebbleRecipe): IconDefinition {
       const bulkBase = body
         ? `<path fill="currentColor" fill-opacity="0.30" d="${body}" />`
         : asSoftFill(bodyMarkup, "0.30");
-      const bulkAnchor = detail || secondary;
-      bulk = `${bulkBase}${bulkAnchor}`;
+      const bulkCutouts =
+        cutouts.length > 0 ? `<path fill="currentColor" d="${cutouts.join(" ")}" />` : "";
+      bulk = `${bulkBase}${bulkCutouts}${secondary}${detail}`;
     }
 
     if (recipe.colourCustom) {
@@ -176,7 +189,8 @@ export function buildIconFromRecipe(recipe: PebbleRecipe): IconDefinition {
       const base = `<path fill="${pal.base}" d="${body}" />`;
       const cutFill = `<path fill="${pal.detail}" d="${cutouts.join(" ")}" />`;
       const secCol = secondary ? colourReplace(secondary, acc.soft, acc.deep) : "";
-      colour = `${base}${cutFill}${secCol}`;
+      const detCol = detail ? colourReplace(detail, acc.deep, acc.deep) : "";
+      colour = `${base}${cutFill}${secCol}${detCol}`;
     } else {
       const baseFill = body
         ? `<path fill="${secondary || detail ? pal.soft : pal.base}" d="${body}" />`
@@ -220,6 +234,12 @@ export interface HostTemplate {
   outline: string;
   /** Optional inner decorative markup kept subtle inside host silhouette. */
   accentLine?: string;
+  /** External structural anatomy (handles, stems, wheels, rays, headband, stand, shackle). */
+  solidSecondary?: string;
+  /** Interior defining marks carved out in solid/hybrid and inked in bulk. */
+  solidCutout?: string;
+  /** Open-stroke hosts that should stay stroked across all 6 styles. */
+  strokeOnly?: boolean;
 }
 
 export const HOST_TEMPLATES: Record<string, HostTemplate> = {
@@ -232,6 +252,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     body: pillHolePath(4.6, 2.8, 14.8, 18.4, 3.2),
     outline: `<rect x="4.8" y="3" width="14.4" height="18" rx="3" ${S} /><path d="M8.5 8.2H15.5M8.5 12H13.5" ${S} />`,
     accentLine: '<rect x="8.2" y="7.4" width="7.6" height="1.8" rx="0.9" fill="currentColor" />',
+    solidCutout: '<path d="M8.5 8.2H15.5M8.5 12H13.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none" />',
   },
   folder: {
     key: "folder",
@@ -259,6 +280,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["team", "group", "members"],
     body: `${circleHolePath(9.6, 8.2, 3.4)} M3.2 19.2C3.2 16 6 13.8 9.6 13.8C13.2 13.8 16 16 16 19.2C16 20 15.3 20.6 14.5 20.6H4.7C3.9 20.6 3.2 20 3.2 19.2Z`,
     outline: `<circle cx="9.6" cy="8.2" r="3.1" ${S} /><path d="M3.6 19.4C3.9 16.3 6.4 14 9.6 14C12.8 14 15.3 16.3 15.6 19.4" ${S} /><path d="M15.8 6.4C17.2 6.8 18.2 8 18.2 9.4C18.2 10.8 17.2 12 15.8 12.4M17.8 14.8C19.3 15.5 20.3 17 20.5 18.8" ${S} />`,
+    solidSecondary: '<path d="M15.8 6.4C17.2 6.8 18.2 8 18.2 9.4C18.2 10.8 17.2 12 15.8 12.4M17.8 14.8C19.3 15.5 20.3 17 20.5 18.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />',
   },
   mail: {
     key: "mail",
@@ -268,6 +290,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["email", "envelope", "inbox"],
     body: pillHolePath(2.8, 5, 18.4, 14, 3.2),
     outline: `<rect x="3" y="5.2" width="18" height="13.6" rx="3" ${S} /><path d="M4.6 7.4L12 12.6L19.4 7.4" ${S} />`,
+    solidCutout: '<path d="M4.6 7.4L12 12.6L19.4 7.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" />',
   },
   bell: {
     key: "bell",
@@ -277,6 +300,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["notification", "alert", "ring"],
     body: "M12 3.6C8.1 3.6 5.4 6.5 5.4 10.3V12.6C5.4 13.6 5 14.4 4.2 15.1C3.2 16 3.8 17.6 5.2 17.6H18.8C20.2 17.6 20.8 16 19.8 15.1C19 14.4 18.6 13.6 18.6 12.6V10.3C18.6 6.5 15.9 3.6 12 3.6Z",
     outline: `<path d="M6 10.3C6 6.8 8.6 4.1 12 4.1C15.4 4.1 18 6.8 18 10.3V12.8C18 13.8 18.5 14.7 19.3 15.3C20 15.9 19.6 17.1 18.6 17.1H5.4C4.4 17.1 4 15.9 4.7 15.3C5.5 14.7 6 13.8 6 12.8V10.3Z" ${S} /><path d="M9.8 19.2C10.3 20.2 11.1 20.7 12 20.7C12.9 20.7 13.7 20.2 14.2 19.2" ${S} />`,
+    solidSecondary: '<path d="M9.8 19.2C10.3 20.2 11.1 20.7 12 20.7C12.9 20.7 13.7 20.2 14.2 19.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />',
   },
   calendar: {
     key: "calendar",
@@ -286,6 +310,8 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["date", "event", "schedule"],
     body: pillHolePath(3.2, 4.8, 17.6, 16, 3.4),
     outline: `<rect x="3.4" y="5" width="17.2" height="15.6" rx="3.2" ${S} /><path d="M3.6 9.6H20.4M8.4 3.4V6.4M15.6 3.4V6.4" ${S} />`,
+    solidSecondary: '<path d="M8.4 3.2V6.2M15.6 3.2V6.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none" />',
+    solidCutout: '<path d="M3.8 9.6H20.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none" />',
   },
   shield: {
     key: "shield",
@@ -313,6 +339,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["storage", "sql", "data"],
     body: "M4 6.6C4 4.6 7.6 3.2 12 3.2C16.4 3.2 20 4.6 20 6.6V17.4C20 19.4 16.4 20.8 12 20.8C7.6 20.8 4 19.4 4 17.4V6.6Z",
     outline: `<ellipse cx="12" cy="6.6" rx="7.6" ry="3" ${S} /><path d="M4.4 6.6V17.4C4.4 19 7.8 20.4 12 20.4C16.2 20.4 19.6 19 19.6 17.4V6.6" ${S} /><path d="M4.4 12C4.4 13.6 7.8 15 12 15C16.2 15 19.6 13.6 19.6 12" ${S} />`,
+    solidCutout: '<path d="M4.4 6.6C4.4 8.2 7.8 9.6 12 9.6C16.2 9.6 19.6 8.2 19.6 6.6M4.4 12C4.4 13.6 7.8 15 12 15C16.2 15 19.6 13.6 19.6 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" />',
   },
   message: {
     key: "message",
@@ -331,6 +358,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["shopping", "shop", "buy"],
     body: pillHolePath(5.4, 7.2, 14.4, 8.6, 2.6),
     outline: `<path d="M3.2 4.8H5.4L7.4 14.8C7.6 15.8 8.5 16.5 9.5 16.5H17.6C18.6 16.5 19.5 15.8 19.7 14.8L20.8 8.6H6.2" ${S} /><circle cx="9.6" cy="19.6" r="1.4" fill="currentColor" /><circle cx="17.2" cy="19.6" r="1.4" fill="currentColor" />`,
+    solidSecondary: '<path d="M3.2 4.8H5.4L6.1 8.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" /><circle cx="9.6" cy="19.6" r="1.7" fill="currentColor" /><circle cx="17.2" cy="19.6" r="1.7" fill="currentColor" />',
   },
   bag: {
     key: "bag",
@@ -340,6 +368,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["shopping", "store", "tote"],
     body: "M5 8.6C5 7.4 6 6.4 7.2 6.4H16.8C18 6.4 19 7.4 19 8.6V17.4C19 19.4 17.4 21 15.4 21H8.6C6.6 21 5 19.4 5 17.4V8.6Z",
     outline: `<path d="M5.2 8.8C5.2 7.6 6.2 6.6 7.4 6.6H16.6C17.8 6.6 18.8 7.6 18.8 8.8V17.2C18.8 19.1 17.3 20.6 15.4 20.6H8.6C6.7 20.6 5.2 19.1 5.2 17.2V8.8Z" ${S} /><path d="M8.8 6.6V5.6C8.8 3.9 10.2 2.8 12 2.8C13.8 2.8 15.2 3.9 15.2 5.6V6.6" ${S} />`,
+    solidSecondary: '<path d="M8.8 6.6V5.6C8.8 3.9 10.2 2.8 12 2.8C13.8 2.8 15.2 3.9 15.2 5.6V6.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />',
   },
   card: {
     key: "card",
@@ -349,6 +378,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["credit", "payment", "pay"],
     body: pillHolePath(2.8, 5.2, 18.4, 13.6, 3.2),
     outline: `<rect x="3" y="5.4" width="18" height="13.2" rx="3" ${S} /><path d="M3.2 9.8H20.8M7 14.4H10.6" ${S} />`,
+    solidCutout: '<path d="M3.2 9.8H20.8M7 14.4H10.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none" />',
   },
   wallet: {
     key: "wallet",
@@ -358,6 +388,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["money", "purse", "balance"],
     body: pillHolePath(3, 5.6, 18, 13.2, 3.4),
     outline: `<rect x="3.2" y="5.8" width="17.6" height="12.8" rx="3.2" ${S} /><path d="M15.4 10.6H20.6V14H15.4C14.5 14 13.8 13.2 13.8 12.3C13.8 11.4 14.5 10.6 15.4 10.6Z" ${S} />`,
+    solidCutout: '<path d="M15.4 10.6H20.6V14H15.4C14.5 14 13.8 13.2 13.8 12.3C13.8 11.4 14.5 10.6 15.4 10.6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none" />',
   },
   package: {
     key: "package",
@@ -367,6 +398,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["box", "shipping", "delivery"],
     body: "M12 2.8L20 7.1V16.9L12 21.2L4 16.9V7.1L12 2.8Z",
     outline: `<path d="M12 3.1L19.6 7.2V16.8L12 20.9L4.4 16.8V7.2L12 3.1Z" ${S} /><path d="M4.6 7.4L12 11.4L19.4 7.4M12 11.4V20.6" ${S} />`,
+    solidCutout: '<path d="M4.6 7.4L12 11.4L19.4 7.4M12 11.4V20.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />',
   },
   clock: {
     key: "clock",
@@ -376,6 +408,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["time", "schedule", "hour"],
     body: circleHolePath(12, 12, 9),
     outline: `<circle cx="12" cy="12" r="8.6" ${S} /><path d="M12 7.2V12L15.4 14" ${S} />`,
+    solidCutout: '<path d="M12 7.2V12L15.4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />',
   },
   "map-pin": {
     key: "map-pin",
@@ -385,6 +418,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["location", "place", "gps"],
     body: "M12 2.8C7.9 2.8 4.8 5.9 4.8 9.9C4.8 15.2 12 21.2 12 21.2C12 21.2 19.2 15.2 19.2 9.9C19.2 5.9 16.1 2.8 12 2.8Z",
     outline: `<path d="M12 3.1C8.1 3.1 5.1 6.1 5.1 9.9C5.1 14.9 12 20.8 12 20.8C12 20.8 18.9 14.9 18.9 9.9C18.9 6.1 15.9 3.1 12 3.1Z" ${S} /><circle cx="12" cy="9.9" r="2.6" ${S} />`,
+    solidCutout: '<circle cx="12" cy="9.9" r="2.5" fill="currentColor" />',
   },
   bookmark: {
     key: "bookmark",
@@ -403,6 +437,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["label", "price", "category"],
     body: "M3.4 10.6V5.6C3.4 4.4 4.4 3.4 5.6 3.4H10.6C11.4 3.4 12.1 3.7 12.7 4.3L19.9 11.5C21 12.6 21 14.3 19.9 15.4L15.4 19.9C14.3 21 12.6 21 11.5 19.9L4.3 12.7C3.7 12.1 3.4 11.4 3.4 10.6Z",
     outline: `<path d="M3.8 10.5V5.8C3.8 4.7 4.7 3.8 5.8 3.8H10.5C11.2 3.8 11.9 4.1 12.4 4.6L19.5 11.7C20.4 12.6 20.4 14.1 19.5 15L15 19.5C14.1 20.4 12.6 20.4 11.7 19.5L4.6 12.4C4.1 11.9 3.8 11.2 3.8 10.5Z" ${S} /><circle cx="8.2" cy="8.2" r="1.4" fill="currentColor" />`,
+    solidCutout: '<circle cx="8.2" cy="8.2" r="1.5" fill="currentColor" />',
   },
   heart: {
     key: "heart",
@@ -430,6 +465,8 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["private", "secure", "password"],
     body: pillHolePath(4.2, 10.6, 15.6, 10.2, 3.2),
     outline: `<rect x="4.6" y="10.8" width="14.8" height="9.6" rx="3" ${S} /><path d="M8 10.8V7.8C8 5.6 9.8 3.8 12 3.8C14.2 3.8 16 5.6 16 7.8V10.8" ${S} />`,
+    solidSecondary: '<path d="M8 10.8V7.8C8 5.6 9.8 3.8 12 3.8C14.2 3.8 16 5.6 16 7.8V10.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none" />',
+    solidCutout: '<circle cx="12" cy="15.4" r="1.4" fill="currentColor" />',
   },
   key: {
     key: "key",
@@ -439,6 +476,8 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["access", "auth", "token"],
     body: circleHolePath(8.2, 15.2, 4.6),
     outline: `<circle cx="8.2" cy="15.2" r="4.2" ${S} /><path d="M11.3 12.1L19.6 3.8M16.2 7.2L18.8 9.8" ${S} />`,
+    solidSecondary: '<path d="M11.3 12.1L19.6 3.8M16.2 7.2L18.8 9.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />',
+    solidCutout: '<circle cx="8.2" cy="15.2" r="1.7" fill="currentColor" />',
   },
   server: {
     key: "server",
@@ -448,6 +487,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["host", "rack", "backend"],
     body: `${pillHolePath(3.2, 3.6, 17.6, 7.2, 2.4)} ${pillHolePath(3.2, 13.2, 17.6, 7.2, 2.4)}`,
     outline: `<rect x="3.4" y="3.8" width="17.2" height="6.8" rx="2.4" ${S} /><rect x="3.4" y="13.4" width="17.2" height="6.8" rx="2.4" ${S} /><circle cx="7.4" cy="7.2" r="1" fill="currentColor" /><circle cx="7.4" cy="16.8" r="1" fill="currentColor" />`,
+    solidCutout: '<circle cx="7.4" cy="7.2" r="1.2" fill="currentColor" /><circle cx="7.4" cy="16.8" r="1.2" fill="currentColor" />',
   },
   image: {
     key: "image",
@@ -457,6 +497,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["photo", "picture", "gallery"],
     body: pillHolePath(3, 3.8, 18, 16.4, 3.6),
     outline: `<rect x="3.2" y="4" width="17.6" height="16" rx="3.4" ${S} /><circle cx="8.8" cy="9.2" r="1.6" ${S} /><path d="M4.6 18.2L9.2 13.6L12.6 16.8L16 12.6L19.8 16.4" ${S} />`,
+    solidCutout: '<circle cx="8.8" cy="9.2" r="1.7" fill="currentColor" /><path d="M4.8 18.2L9.2 13.6L12.6 16.8L16 12.6L19.6 16.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" />',
   },
   camera: {
     key: "camera",
@@ -466,6 +507,8 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["photo", "snapshot", "lens"],
     body: pillHolePath(2.8, 6.2, 18.4, 13.8, 3.4),
     outline: `<rect x="3" y="6.4" width="18" height="13.4" rx="3.2" ${S} /><path d="M8.4 6.4L9.8 4.2H14.2L15.6 6.4" ${S} /><circle cx="12" cy="13.1" r="3.4" ${S} />`,
+    solidSecondary: '<path d="M8.4 6.4L9.8 4.2H14.2L15.6 6.4Z" fill="currentColor" />',
+    solidCutout: '<circle cx="12" cy="13.1" r="3.2" fill="currentColor" />',
   },
   video: {
     key: "video",
@@ -475,6 +518,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["movie", "record", "clip"],
     body: pillHolePath(2.8, 6.2, 13.4, 11.6, 3.2),
     outline: `<rect x="3" y="6.4" width="13" height="11.2" rx="3" ${S} /><path d="M16 10L20.4 7.4C20.8 7.2 21.2 7.5 21.2 7.9V16.1C21.2 16.5 20.8 16.8 20.4 16.6L16 14" ${S} />`,
+    solidSecondary: '<path d="M16 10L20.4 7.4C20.8 7.2 21.2 7.5 21.2 7.9V16.1C21.2 16.5 20.8 16.8 20.4 16.6L16 14Z" fill="currentColor" />',
   },
   home: {
     key: "home",
@@ -484,6 +528,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["house", "property", "main"],
     body: "M12 3.2L20.2 10.2V17.4C20.2 19.3 18.7 20.8 16.8 20.8H7.2C5.3 20.8 3.8 19.3 3.8 17.4V10.2L12 3.2Z",
     outline: `<path d="M3.8 10.4L12 3.4L20.2 10.4V17.4C20.2 19.2 18.8 20.6 17 20.6H7C5.2 20.6 3.8 19.2 3.8 17.4V10.4Z" ${S} /><path d="M9.6 20.6V14.8H14.4V20.6" ${S} />`,
+    solidCutout: '<rect x="9.6" y="14.6" width="4.8" height="6.2" rx="1.2" fill="currentColor" />',
   },
   clipboard: {
     key: "clipboard",
@@ -493,6 +538,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["paste", "tasks", "notes"],
     body: pillHolePath(4.4, 4.4, 15.2, 16.6, 3.2),
     outline: `<rect x="4.6" y="4.6" width="14.8" height="16.2" rx="3" ${S} /><rect x="8.8" y="2.8" width="6.4" height="3.2" rx="1.4" ${S} />`,
+    solidSecondary: '<rect x="8.6" y="2.6" width="6.8" height="3.6" rx="1.6" fill="currentColor" />',
   },
   book: {
     key: "book",
@@ -502,6 +548,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["read", "manual", "docs"],
     body: pillHolePath(4.4, 2.8, 15.2, 18.4, 3),
     outline: `<rect x="4.6" y="3" width="14.8" height="18" rx="2.8" ${S} /><path d="M4.6 17.2C4.6 16 5.6 15 6.8 15H19.4" ${S} />`,
+    solidCutout: '<path d="M4.6 17.2C4.6 16 5.6 15 6.8 15H19.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none" />',
   },
   ticket: {
     key: "ticket",
@@ -511,6 +558,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["coupon", "voucher", "pass"],
     body: pillHolePath(2.8, 6.2, 18.4, 11.6, 3),
     outline: `<rect x="3" y="6.4" width="18" height="11.2" rx="2.8" ${S} /><path d="M10.4 6.6V17.4" ${S} stroke-dasharray="2.4 2.4" />`,
+    solidCutout: '<path d="M10.4 7.8V16.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="2 2.4" fill="none" />',
   },
   globe: {
     key: "globe",
@@ -520,6 +568,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["world", "web", "network"],
     body: circleHolePath(12, 12, 8.8),
     outline: `<circle cx="12" cy="12" r="8.6" ${S} /><ellipse cx="12" cy="12" rx="3.8" ry="8.6" ${S} /><path d="M3.6 12H20.4" ${S} />`,
+    solidCutout: '<ellipse cx="12" cy="12" rx="3.8" ry="8.4" stroke="currentColor" stroke-width="1.8" fill="none" /><path d="M3.6 12H20.4" stroke="currentColor" stroke-width="1.8" fill="none" />',
   },
   laptop: {
     key: "laptop",
@@ -529,6 +578,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["computer", "notebook", "device"],
     body: pillHolePath(4.2, 4.6, 15.6, 11.2, 2.4),
     outline: `<rect x="4.4" y="4.8" width="15.2" height="10.8" rx="2.4" ${S} /><path d="M2.6 18.4H21.4" ${S} />`,
+    solidSecondary: '<path d="M2.6 18.4H21.4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none" />',
   },
   phone: {
     key: "phone",
@@ -538,6 +588,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["mobile", "smartphone", "cell"],
     body: pillHolePath(6.2, 2.8, 11.6, 18.4, 3),
     outline: `<rect x="6.4" y="3" width="11.2" height="18" rx="2.8" ${S} /><path d="M10.4 17.6H13.6" ${S} />`,
+    solidCutout: '<path d="M10.4 17.6H13.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none" />',
   },
   monitor: {
     key: "monitor",
@@ -547,6 +598,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["screen", "display", "desktop"],
     body: pillHolePath(2.8, 4.2, 18.4, 12.6, 2.8),
     outline: `<rect x="3" y="4.4" width="18" height="12.2" rx="2.6" ${S} /><path d="M8.6 20H15.4M12 16.6V20" ${S} />`,
+    solidSecondary: '<path d="M8.6 20H15.4M12 16.6V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none" />',
   },
   printer: {
     key: "printer",
@@ -556,6 +608,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["print", "paper", "office"],
     body: pillHolePath(3.2, 8.8, 17.6, 8.4, 2.6),
     outline: `<rect x="3.4" y="9" width="17.2" height="8" rx="2.4" ${S} /><path d="M7.2 9V4.2H16.8V9" ${S} /><rect x="7.4" y="13.8" width="9.2" height="6.2" rx="1.4" ${S} />`,
+    solidSecondary: '<path d="M7.2 9V4.4H16.8V9" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" fill="none" /><rect x="7.4" y="14.2" width="9.2" height="5.8" rx="1.4" fill="currentColor" />',
   },
   box: {
     key: "box",
@@ -565,6 +618,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["cube", "container", "parcel"],
     body: pillHolePath(3.4, 4.4, 17.2, 15.6, 3.2),
     outline: `<rect x="3.6" y="4.6" width="16.8" height="15.2" rx="3" ${S} /><path d="M3.6 9.4H20.4M9.4 13.4H14.6" ${S} />`,
+    solidCutout: '<path d="M3.8 9.4H20.2M9.4 13.4H14.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none" />',
   },
   inbox: {
     key: "inbox",
@@ -574,6 +628,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["tray", "mail", "receive"],
     body: pillHolePath(3.2, 4.4, 17.6, 15.6, 3.4),
     outline: `<rect x="3.4" y="4.6" width="17.2" height="15.2" rx="3.2" ${S} /><path d="M3.6 13.2H8.4L10 15.6H14L15.6 13.2H20.4" ${S} />`,
+    solidCutout: '<path d="M3.8 13.2H8.4L10 15.6H14L15.6 13.2H20.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" />',
   },
   archive: {
     key: "archive",
@@ -583,6 +638,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["store", "history", "box"],
     body: `${pillHolePath(3.2, 4, 17.6, 4.6, 1.8)} M5 9.6H19V17.4C19 19.1 17.7 20.4 16 20.4H8C6.3 20.4 5 19.1 5 17.4V9.6Z`,
     outline: `<rect x="3.4" y="4.2" width="17.2" height="4.2" rx="1.6" ${S} /><path d="M5 8.4V17.4C5 19.1 6.3 20.4 8 20.4H16C17.7 20.4 19 19.1 19 17.4V8.4M9.8 13H14.2" ${S} />`,
+    solidCutout: '<path d="M9.8 13.6H14.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none" />',
   },
   truck: {
     key: "truck",
@@ -592,6 +648,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["delivery", "shipping", "freight"],
     body: pillHolePath(2.8, 6.4, 11.4, 9.6, 2.2),
     outline: `<rect x="3" y="6.6" width="11" height="9.2" rx="2" ${S} /><path d="M14 9.6H17.8L20.8 12.8V15.8H14" ${S} /><circle cx="7.4" cy="17.6" r="2" ${S} /><circle cx="17.4" cy="17.6" r="2" ${S} />`,
+    solidSecondary: '<path d="M14 9.6H17.8L20.8 12.8V15.8H14Z" fill="currentColor" /><circle cx="7.4" cy="17.6" r="2.2" fill="currentColor" /><circle cx="17.4" cy="17.6" r="2.2" fill="currentColor" />',
   },
   mic: {
     key: "mic",
@@ -601,6 +658,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["audio", "voice", "record"],
     body: pillHolePath(8.6, 3, 6.8, 11.2, 3.4),
     outline: `<rect x="8.8" y="3.2" width="6.4" height="10.8" rx="3.2" ${S} /><path d="M5.6 11.4C5.6 14.9 8.5 17.6 12 17.6C15.5 17.6 18.4 14.9 18.4 11.4M12 17.6V20.8" ${S} />`,
+    solidSecondary: '<path d="M5.6 11.4C5.6 14.9 8.5 17.6 12 17.6C15.5 17.6 18.4 14.9 18.4 11.4M12 17.6V20.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none" />',
   },
   sun: {
     key: "sun",
@@ -610,6 +668,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["day", "light", "bright"],
     body: circleHolePath(12, 12, 4.6),
     outline: `<circle cx="12" cy="12" r="4.4" ${S} /><path d="M12 3.2V5.2M12 18.8V20.8M3.2 12H5.2M18.8 12H20.8M5.8 5.8L7.2 7.2M16.8 16.8L18.2 18.2M18.2 5.8L16.8 7.2M7.2 16.8L5.8 18.2" ${S} />`,
+    solidSecondary: '<path d="M12 3.2V5.2M12 18.8V20.8M3.2 12H5.2M18.8 12H20.8M5.8 5.8L7.2 7.2M16.8 16.8L18.2 18.2M18.2 5.8L16.8 7.2M7.2 16.8L5.8 18.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none" />',
   },
   moon: {
     key: "moon",
@@ -637,6 +696,8 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["eco", "plant", "green"],
     body: "M19.8 4.2C13.6 3.8 7.6 5.6 5.2 11.2C3.9 14.2 5.2 17.6 8.2 18.9C13.8 21.3 19.6 15.2 19.8 4.2Z",
     outline: `<path d="M19.6 4.4C13.8 4 8 5.8 5.6 11.2C4.4 14 5.6 17.2 8.4 18.4C13.8 20.8 19.2 15 19.6 4.4Z" ${S} /><path d="M5.2 19.2L13.8 10.6" ${S} />`,
+    solidSecondary: '<path d="M5 19.4L7.4 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />',
+    solidCutout: '<path d="M7.4 17L13.8 10.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none" />',
   },
   droplet: {
     key: "droplet",
@@ -655,6 +716,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["office", "company", "city"],
     body: pillHolePath(4.8, 3, 14.4, 18, 2.4),
     outline: `<rect x="5" y="3.2" width="14" height="17.6" rx="2.2" ${S} /><path d="M9 7.4H10.6M13.4 7.4H15M9 11.4H10.6M13.4 11.4H15M10.4 20.8V15.8H13.6V20.8" ${S} />`,
+    solidCutout: '<path d="M9 7.4H10.6M13.4 7.4H15M9 11.4H10.6M13.4 11.4H15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none" /><rect x="10.4" y="15.8" width="3.2" height="5.2" rx="0.9" fill="currentColor" />',
   },
   battery: {
     key: "battery",
@@ -664,6 +726,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["power", "charge", "energy"],
     body: pillHolePath(2.8, 7, 16.4, 10, 2.6),
     outline: `<rect x="3" y="7.2" width="16" height="9.6" rx="2.4" ${S} /><path d="M21 10.2V13.8" ${S} />`,
+    solidSecondary: '<path d="M21 10.2V13.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none" />',
   },
   wifi: {
     key: "wifi",
@@ -673,6 +736,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["internet", "wireless", "network"],
     body: "M3.2 9.4C8.2 5.2 15.8 5.2 20.8 9.4L12 18.8L3.2 9.4Z",
     outline: `<path d="M3.4 9.6C8.3 5.4 15.7 5.4 20.6 9.6M6.6 13.2C9.7 10.4 14.3 10.4 17.4 13.2" ${S} /><circle cx="12" cy="17.6" r="1.4" fill="currentColor" />`,
+    strokeOnly: true,
   },
   trophy: {
     key: "trophy",
@@ -681,7 +745,8 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     hue: "amber",
     tags: ["award", "win", "prize"],
     body: "M6.8 4H17.2V10.4C17.2 13.4 14.9 15.6 12 15.6C9.1 15.6 6.8 13.4 6.8 10.4V4Z",
-    outline: `<path d="M7 4.2H17V10.2C17 13.1 14.8 15.2 12 15.2C9.2 15.2 7 13.1 7 10.2V4.2Z" ${S} /><path d="M12 15.2V19.6M8.6 19.6H15.4" ${S} />`,
+    outline: `<path d="M7 4.2H17V10.2C17 13.1 14.8 15.2 12 15.2C9.2 15.2 7 13.1 7 10.2V4.2ZM7 6.2H4.8C3.8 6.2 3.2 7 3.2 8C3.2 10 4.6 11.4 7 11.4M17 6.2H19.2C20.2 6.2 20.8 7 20.8 8C20.8 10 19.4 11.4 17 11.4M12 15.2V19.6M8.4 19.6H15.6" ${S} />`,
+    solidSecondary: '<path d="M7 6.2H4.8C3.8 6.2 3.2 7 3.2 8C3.2 10 4.6 11.4 7 11.4M17 6.2H19.2C20.2 6.2 20.8 7 20.8 8C20.8 10 19.4 11.4 17 11.4M12 15V19.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" /><rect x="7.8" y="18.2" width="8.4" height="2.4" rx="1.2" fill="currentColor" />',
   },
   music: {
     key: "music",
@@ -689,8 +754,9 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     category: "media",
     hue: "pink",
     tags: ["audio", "song", "note"],
-    body: `${circleHolePath(7.6, 17, 3.2)} ${circleHolePath(17.4, 15.4, 3.2)}`,
+    body: `${circleHolePath(7.4, 17, 3)} ${circleHolePath(17, 15.4, 3)}`,
     outline: `<path d="M10.4 16.8V5.6L20 3.8V15.2" ${S} /><circle cx="7.4" cy="17" r="2.8" ${S} /><circle cx="17" cy="15.4" r="2.8" ${S} />`,
+    solidSecondary: '<path d="M10 16.8V5.8L19.6 4V15.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />',
   },
   headphones: {
     key: "headphones",
@@ -700,6 +766,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["audio", "listen", "podcast"],
     body: `${pillHolePath(3.2, 12.6, 4.2, 6.8, 2)} ${pillHolePath(16.6, 12.6, 4.2, 6.8, 2)}`,
     outline: `<path d="M4.2 14.4V11.8C4.2 7.5 7.7 4 12 4C16.3 4 19.8 7.5 19.8 11.8V14.4" ${S} /><rect x="3.6" y="12.8" width="3.8" height="6.4" rx="1.8" ${S} /><rect x="16.6" y="12.8" width="3.8" height="6.4" rx="1.8" ${S} />`,
+    solidSecondary: '<path d="M4.4 14.2V11.8C4.4 7.5 7.8 4.2 12 4.2C16.2 4.2 19.6 7.5 19.6 11.8V14.2" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" fill="none" />',
   },
   terminal: {
     key: "terminal",
@@ -709,6 +776,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["cli", "shell", "console"],
     body: pillHolePath(3, 4.2, 18, 15.6, 3.4),
     outline: `<rect x="3.2" y="4.4" width="17.6" height="15.2" rx="3.2" ${S} /><path d="M7.2 9.4L10.4 12L7.2 14.6M12.2 14.6H16.4" ${S} />`,
+    solidCutout: '<path d="M7.2 9.4L10.4 12L7.2 14.6M12.2 14.6H16.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" />',
   },
   code: {
     key: "code",
@@ -718,6 +786,7 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["dev", "syntax", "html"],
     body: pillHolePath(3, 4.2, 18, 15.6, 3.4),
     outline: `<path d="M8.6 7.8L4.4 12L8.6 16.2M15.4 7.8L19.6 12L15.4 16.2M13.2 6.4L10.8 17.6" ${S} />`,
+    strokeOnly: true,
   },
   gift: {
     key: "gift",
@@ -727,6 +796,8 @@ export const HOST_TEMPLATES: Record<string, HostTemplate> = {
     tags: ["present", "reward", "bonus"],
     body: pillHolePath(4, 9.6, 16, 10.8, 2.8),
     outline: `<rect x="4.2" y="9.8" width="15.6" height="10.4" rx="2.6" ${S} /><rect x="3" y="6.8" width="18" height="3.2" rx="1.4" ${S} /><path d="M12 6.8V20.2" ${S} />`,
+    solidSecondary: '<rect x="3" y="6.6" width="18" height="3.4" rx="1.5" fill="currentColor" />',
+    solidCutout: '<path d="M12 9.6V20.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none" />',
   },
 };
 
@@ -981,13 +1052,35 @@ export function composeBadgedIcon(
 
   const hostT = "translate(0.2 0.2) scale(0.84)";
   const badgeGlyphMono = badge.glyph.replace(/#FFFFFF/g, "currentColor");
+  const badgeCutout = badge.solidGlyph.replace(/#FFFFFF/gi, "var(--pebble-cut, var(--bg, #FFFFFF))");
 
   const line = `<g transform="${hostT}">${host.outline}</g><circle cx="17.2" cy="17.2" r="4.3" stroke="currentColor" stroke-width="var(--pebble-stroke, 1.75)" fill="none" /><g stroke="currentColor">${badgeGlyphMono.replace(/stroke="#FFFFFF"/g, 'stroke="currentColor"').replace(/fill="#FFFFFF"/g, 'fill="currentColor"')}</g>`;
-  const solid = `<g transform="${hostT}"><path fill="currentColor" d="${host.body}" /></g><circle cx="17.2" cy="17.2" r="4.6" fill="currentColor" />${badge.solidGlyph.replace(/#FFFFFF/gi, "var(--pebble-cut, #FFFFFF)")}`;
-  const twoTone = `<g transform="${hostT}"><path fill="currentColor" fill-opacity="0.18" d="${host.body}" />${host.outline}</g><circle cx="17.2" cy="17.2" r="4.3" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="var(--pebble-stroke, 1.75)" />${badgeGlyphMono.replace(/stroke="#FFFFFF"/g, 'stroke="currentColor"').replace(/fill="#FFFFFF"/g, 'fill="currentColor"')}`;
-  const colour = `<g transform="${hostT}"><path fill="${hostPal.soft}" d="${host.body}" />${colourReplace(host.outline, hostPal.base, hostPal.deep)}</g><circle cx="17.2" cy="17.2" r="4.6" fill="${badgePal.base}" />${badge.glyph}`;
-  const hybrid = `<g transform="${hostT}"><path fill="currentColor" d="${host.body}" /></g><circle cx="17.2" cy="17.2" r="4.6" fill="currentColor" fill-opacity="0.34" />${badgeGlyphMono.replace(/stroke="#FFFFFF"/g, 'stroke="currentColor"').replace(/fill="#FFFFFF"/g, 'fill="currentColor"')}`;
-  const bulk = `<g transform="${hostT}"><path fill="currentColor" fill-opacity="0.30" d="${host.body}" /></g><circle cx="17.2" cy="17.2" r="4.6" fill="currentColor" />${badge.glyph.replace(/#FFFFFF/gi, "var(--pebble-cut, #FFFFFF)")}`;
+
+  let solidHost: string;
+  let twoToneHost: string;
+  let colourHost: string;
+  let hybridHost: string;
+  let bulkHost: string;
+
+  if (host.strokeOnly) {
+    solidHost = setStrokeWidth(host.outline, "2.75");
+    twoToneHost = `${setStrokeWidth(host.outline, "4.2").replace(/stroke="currentColor"/g, 'stroke="currentColor" stroke-opacity="0.20"')}${host.outline}`;
+    colourHost = `${colourReplace(setStrokeWidth(host.outline, "4.8"), hostPal.soft, hostPal.soft)}${colourReplace(setStrokeWidth(host.outline, "2.2"), hostPal.base, hostPal.deep)}`;
+    hybridHost = `${setStrokeWidth(host.outline, "3.6").replace(/stroke="currentColor"/g, 'stroke="currentColor" stroke-opacity="0.34"')}${setStrokeWidth(host.outline, "2.75")}`;
+    bulkHost = `${setStrokeWidth(host.outline, "4.8").replace(/stroke="currentColor"/g, 'stroke="currentColor" stroke-opacity="0.30"')}${setStrokeWidth(host.outline, "2.2")}`;
+  } else {
+    solidHost = `<path fill="currentColor" d="${host.body}" />${host.solidSecondary ?? ""}${host.solidCutout ? asCutout(host.solidCutout) : ""}`;
+    twoToneHost = `<path fill="currentColor" fill-opacity="0.18" d="${host.body}" />${host.outline}`;
+    colourHost = `<path fill="${hostPal.soft}" d="${host.body}" />${colourReplace(host.outline, hostPal.base, hostPal.deep)}`;
+    hybridHost = `<path fill="currentColor" d="${host.body}" />${host.solidSecondary ? asSoftFill(host.solidSecondary, "0.34") : ""}${host.solidCutout ? asCutout(host.solidCutout, "0.72") : ""}`;
+    bulkHost = `<path fill="currentColor" fill-opacity="0.30" d="${host.body}" />${host.solidSecondary ?? ""}${host.solidCutout ?? ""}`;
+  }
+
+  const solid = `<g transform="${hostT}">${solidHost}</g><circle cx="17.2" cy="17.2" r="4.6" fill="currentColor" />${badgeCutout}`;
+  const twoTone = `<g transform="${hostT}">${twoToneHost}</g><circle cx="17.2" cy="17.2" r="4.3" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="var(--pebble-stroke, 1.75)" />${badgeGlyphMono.replace(/stroke="#FFFFFF"/g, 'stroke="currentColor"').replace(/fill="#FFFFFF"/g, 'fill="currentColor"')}`;
+  const colour = `<g transform="${hostT}">${colourHost}</g><circle cx="17.2" cy="17.2" r="4.6" fill="${badgePal.base}" />${badge.glyph}`;
+  const hybrid = `<g transform="${hostT}">${hybridHost}</g><circle cx="17.2" cy="17.2" r="4.6" fill="currentColor" fill-opacity="0.34" />${badgeGlyphMono.replace(/stroke="#FFFFFF"/g, 'stroke="currentColor"').replace(/fill="#FFFFFF"/g, 'fill="currentColor"')}`;
+  const bulk = `<g transform="${hostT}">${bulkHost}</g><circle cx="17.2" cy="17.2" r="4.6" fill="currentColor" />${badge.glyph.replace(/#FFFFFF/gi, "var(--pebble-cut, var(--bg, #FFFFFF))")}`;
 
   return {
     id,

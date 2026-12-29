@@ -80,6 +80,7 @@ const SECURITY_DEV_CRAFTED: IconDefinition[] = [
     hue: "slate",
     bodyMarkup:
       '<rect x="3.6" y="3.6" width="6.4" height="6.4" rx="1.4" fill="currentColor" /><rect x="14" y="3.6" width="6.4" height="6.4" rx="1.4" fill="currentColor" /><rect x="3.6" y="14" width="6.4" height="6.4" rx="1.4" fill="currentColor" /><rect x="14" y="14" width="2.8" height="2.8" rx="0.8" fill="currentColor" /><rect x="17.6" y="17.6" width="2.8" height="2.8" rx="0.8" fill="currentColor" />',
+    detail: '<rect x="5.4" y="5.4" width="2.8" height="2.8" rx="0.6" fill="currentColor" /><rect x="15.8" y="5.4" width="2.8" height="2.8" rx="0.6" fill="currentColor" /><rect x="5.4" y="15.8" width="2.8" height="2.8" rx="0.6" fill="currentColor" />',
     outline: `<rect x="3.8" y="3.8" width="6" height="6" rx="1.4" ${S} /><rect x="14.2" y="3.8" width="6" height="6" rx="1.4" ${S} /><rect x="3.8" y="14.2" width="6" height="6" rx="1.4" ${S} /><path d="M14.2 14.2H16.6V16.6M20.2 14.2V16.8M14.2 20.2H17.2M20.2 20.2H20.2" ${S} />`,
   }),
   buildIconFromRecipe({

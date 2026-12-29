@@ -197,6 +197,7 @@ const COMMERCE_FINANCE_CRAFTED: IconDefinition[] = [
     purpose: "Filled area trend chart",
     hue: "teal",
     body: "M4.2 19.6V14.4L9 10.6L13.6 13.4L19.8 6.8V19.6H4.2Z",
+    secondary: '<path d="M4 4.2V19.8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />',
     outline: `<path d="M4 4.2V19.8H20M4.4 14.6L9 10.6L13.6 13.4L19.6 7" ${S} />`,
   }),
   buildIconFromRecipe({
@@ -229,6 +230,7 @@ const COMMERCE_FINANCE_CRAFTED: IconDefinition[] = [
     hue: "emerald",
     bodyMarkup:
       '<rect x="5" y="8" width="4" height="8" rx="1.2" fill="currentColor" /><rect x="15" y="6" width="4" height="10" rx="1.2" fill="currentColor" />',
+    secondary: '<path d="M7 4V8M7 16V20M17 3.4V6M17 16V20.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />',
     outline: `<path d="M7 4V8M7 16V20M17 3.4V6M17 16V20.6" ${S} /><rect x="5" y="8" width="4" height="8" rx="1.2" ${S} /><rect x="15" y="6" width="4" height="10" rx="1.2" ${S} />`,
   }),
   buildIconFromRecipe({

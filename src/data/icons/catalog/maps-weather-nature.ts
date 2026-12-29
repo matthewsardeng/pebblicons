@@ -26,7 +26,9 @@ const MAPS_TRAVEL_CRAFTED: IconDefinition[] = [
     purpose: "Explore or orient direction",
     hue: "sky",
     body: circleHolePath(12, 12, 8.8),
-    detail: '<path d="M15.4 8.6L13.4 13.4L8.6 15.4L10.6 10.6L15.4 8.6Z" fill="currentColor" />',
+    cutouts: ["M15.4 8.6L13.4 13.4L8.6 15.4L10.6 10.6L15.4 8.6Z"],
+    hybridOverride: `<path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="${circleHolePath(12, 12, 8.8)} M15.4 8.6L13.4 13.4L8.6 15.4L10.6 10.6L15.4 8.6Z" /><path d="M14.4 9.6L12.9 12.9L9.6 14.4L11.1 11.1L14.4 9.6Z" fill="currentColor" fill-opacity="0.34" />`,
+    colourCustom: `<path fill="#BAE6FD" d="${circleHolePath(12, 12, 8.8)}" /><path d="M15.4 8.6L13.4 13.4L8.6 15.4L10.6 10.6L15.4 8.6Z" fill="#0369A1" /><circle cx="12" cy="12" r="1" fill="#FFFFFF" />`,
     outline: `<circle cx="12" cy="12" r="8.4" ${S} /><path d="M15.2 8.8L13.2 13.2L8.8 15.2L10.8 10.8L15.2 8.8Z" ${S} />`,
   }),
   buildIconFromRecipe({
@@ -68,7 +70,8 @@ const MAPS_TRAVEL_CRAFTED: IconDefinition[] = [
     purpose: "Car transport or driving route",
     hue: "blue",
     body: "M5 10.8L7.2 6C7.7 5 8.7 4.4 9.8 4.4H14.2C15.3 4.4 16.3 5 16.8 6L19 10.8H5Z",
-    secondary: '<rect x="3.2" y="10.8" width="17.6" height="6.2" rx="2.4" fill="currentColor" />',
+    secondary: '<rect x="3.2" y="10.8" width="17.6" height="6" rx="2.4" fill="currentColor" /><circle cx="7.4" cy="18.2" r="1.8" fill="currentColor" /><circle cx="16.6" cy="18.2" r="1.8" fill="currentColor" />',
+    detail: '<path d="M6.4 13.6H8.6M15.4 13.6H17.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />',
     outline: `<path d="M5.2 10.8L7.2 6.2C7.6 5.2 8.6 4.6 9.6 4.6H14.4C15.4 4.6 16.4 5.2 16.8 6.2L18.8 10.8" ${S} /><rect x="3.4" y="10.8" width="17.2" height="5.8" rx="2.2" ${S} /><circle cx="7.4" cy="18.2" r="1.6" ${S} /><circle cx="16.6" cy="18.2" r="1.6" ${S} />`,
   }),
   buildIconFromRecipe({
@@ -79,7 +82,8 @@ const MAPS_TRAVEL_CRAFTED: IconDefinition[] = [
     purpose: "Public bus transit option",
     hue: "amber",
     body: pillHolePath(4.4, 3.2, 15.2, 14.4, 3.2),
-    detail: '<path d="M4.6 10.8H19.4" stroke="currentColor" stroke-width="1.7" /><circle cx="8" cy="14.4" r="1.1" fill="currentColor" /><circle cx="16" cy="14.4" r="1.1" fill="currentColor" />',
+    secondary: '<path d="M7.6 17.4V20.2M16.4 17.4V20.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />',
+    detail: '<path d="M4.6 10.8H19.4" stroke="currentColor" stroke-width="1.7" /><circle cx="8" cy="14.4" r="1.2" fill="currentColor" /><circle cx="16" cy="14.4" r="1.2" fill="currentColor" />',
     outline: `<rect x="4.6" y="3.4" width="14.8" height="14" rx="3" ${S} /><path d="M4.8 10.8H19.2M7.6 17.4V20M16.4 17.4V20" ${S} /><circle cx="8.2" cy="14.2" r="1" fill="currentColor" /><circle cx="15.8" cy="14.2" r="1" fill="currentColor" />`,
   }),
   buildIconFromRecipe({
@@ -90,7 +94,8 @@ const MAPS_TRAVEL_CRAFTED: IconDefinition[] = [
     purpose: "Rail or subway transit route",
     hue: "indigo",
     body: pillHolePath(5.4, 3, 13.2, 14.4, 3.6),
-    detail: '<path d="M5.6 10.6H18.4" stroke="currentColor" stroke-width="1.7" /><circle cx="9" cy="14.2" r="1" fill="currentColor" /><circle cx="15" cy="14.2" r="1" fill="currentColor" />',
+    secondary: '<path d="M8.4 17.4L6.2 20.6M15.6 17.4L17.8 20.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />',
+    detail: '<path d="M5.6 10.6H18.4" stroke="currentColor" stroke-width="1.7" /><circle cx="9" cy="14.2" r="1.1" fill="currentColor" /><circle cx="15" cy="14.2" r="1.1" fill="currentColor" />',
     outline: `<rect x="5.6" y="3.2" width="12.8" height="14" rx="3.4" ${S} /><path d="M5.8 10.6H18.2M8.4 17.4L6.2 20.6M15.6 17.4L17.8 20.6" ${S} /><circle cx="9" cy="14" r="1" fill="currentColor" /><circle cx="15" cy="14" r="1" fill="currentColor" />`,
   }),
   buildIconFromRecipe({
@@ -165,7 +170,8 @@ const MAPS_TRAVEL_CRAFTED: IconDefinition[] = [
     purpose: "Mountains, hiking, or peak milestone",
     hue: "teal",
     body: "M2.8 19L9.4 7.4L13.8 15L16.4 10.8L21.2 19H2.8Z",
-    outline: `<path d="M3 18.8L9.4 7.6L13.6 14.8L16.4 10.8L21 18.8H3Z" ${S} />`,
+    detail: '<path d="M7.3 11.4L9.4 12.6L11.5 11.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />',
+    outline: `<path d="M3 18.8L9.4 7.6L13.6 14.8L16.4 10.8L21 18.8H3Z" ${S} /><path d="M7.2 11.4L9.4 12.6L11.5 11.4" ${S} />`,
   }),
 ];
 
@@ -263,7 +269,8 @@ const WEATHER_NATURE_CRAFTED: IconDefinition[] = [
     purpose: "Sustainability, eco, or nature tag",
     hue: "emerald",
     body: "M19.8 4.2C13.6 3.8 7.6 5.6 5.2 11.2C3.9 14.2 5.2 17.6 8.2 18.9C13.8 21.3 19.6 15.2 19.8 4.2Z",
-    detail: '<path d="M5 19.2L13.6 10.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />',
+    secondary: '<path d="M5 19.2L7.4 16.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />',
+    detail: '<path d="M7.4 16.8L13.6 10.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />',
     outline: `<path d="M19.6 4.4C13.8 4 8 5.8 5.6 11.2C4.4 14 5.6 17.2 8.4 18.4C13.8 20.8 19.2 15 19.6 4.4Z" ${S} /><path d="M5 19.4L13.8 10.6" ${S} />`,
   }),
   buildIconFromRecipe({

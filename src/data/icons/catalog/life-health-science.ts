@@ -15,7 +15,7 @@ const FOOD_DRINK: IconDefinition[] = [
     purpose: "Coffee shop, break, or beverage",
     hue: "orange",
     body: "M4.4 9.6H16.4V14.8C16.4 18 13.8 20.6 10.6 20.6H10.2C7 20.6 4.4 18 4.4 14.8V9.6Z",
-    secondary: '<path d="M16.4 10.6H18.4C19.9 10.6 21 11.7 21 13.2C21 14.7 19.9 15.8 18.4 15.8H16.4" stroke="currentColor" stroke-width="2" fill="none" />',
+    secondary: '<path d="M16.4 10.6H18.4C19.9 10.6 21 11.7 21 13.2C21 14.7 19.9 15.8 18.4 15.8H16.4M7.6 4.2V6.6M10.4 3.4V6.6M13.2 4.2V6.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />',
     outline: `<path d="M4.6 9.8H16.2V14.8C16.2 17.8 13.8 20.2 10.8 20.2H10C7 20.2 4.6 17.8 4.6 14.8V9.8ZM16.2 10.8H18.2C19.6 10.8 20.6 11.8 20.6 13.2C20.6 14.6 19.6 15.6 18.2 15.6H16.2M7.6 4.2V6.6M10.4 3.4V6.6M13.2 4.2V6.6" ${S} />`,
   }),
   buildIconFromRecipe({
@@ -26,6 +26,7 @@ const FOOD_DRINK: IconDefinition[] = [
     purpose: "Wine glass or beverage menu",
     hue: "coral",
     body: "M7 4H17L16.2 10.4C15.9 12.8 14.1 14.4 12 14.4C9.9 14.4 8.1 12.8 7.8 10.4L7 4Z",
+    secondary: '<path d="M12 14.2V20.2M8.4 20.2H15.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />',
     outline: `<path d="M7.2 4.2H16.8L16 10.2C15.7 12.5 14 14.2 12 14.2C10 14.2 8.3 12.5 8 10.2L7.2 4.2ZM12 14.2V20.2M8.4 20.2H15.6" ${S} />`,
   }),
   buildIconFromRecipe({
@@ -79,6 +80,7 @@ const FOOD_DRINK: IconDefinition[] = [
     purpose: "Healthy eating or fresh produce",
     hue: "red",
     body: "M12 7.2C8.4 6 4.8 8.4 4.8 12.8C4.8 17.2 7.8 20.6 10.4 20.6C11.2 20.6 11.6 20.2 12 20.2C12.4 20.2 12.8 20.6 13.6 20.6C16.2 20.6 19.2 17.2 19.2 12.8C19.2 8.4 15.6 6 12 7.2Z",
+    secondary: '<path d="M12 7.4C12 5.4 13.2 3.8 15.2 3.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />',
     outline: `<path d="M12 7.4C8.6 6.2 5 8.6 5 12.8C5 17 7.8 20.4 10.4 20.4C11.2 20.4 11.6 20 12 20C12.4 20 12.8 20.4 13.6 20.4C16.2 20.4 19 17 19 12.8C19 8.6 15.4 6.2 12 7.4ZM12 7.4C12 5.4 13.2 3.8 15.2 3.4" ${S} />`,
   }),
   buildIconFromRecipe({
@@ -89,6 +91,7 @@ const FOOD_DRINK: IconDefinition[] = [
     purpose: "Hydration or bottled beverage",
     hue: "cyan",
     body: "M9.6 3.4H14.4V6.8L16.4 9.6V18.8C16.4 20 15.4 20.8 14.2 20.8H9.8C8.6 20.8 7.6 20 7.6 18.8V9.6L9.6 6.8V3.4Z",
+    detail: '<path d="M8.2 12.6H15.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />',
     outline: `<path d="M9.8 3.6H14.2V6.8L16.2 9.6V18.6C16.2 19.6 15.4 20.4 14.4 20.4H9.6C8.6 20.4 7.8 19.6 7.8 18.6V9.6L9.8 6.8V3.6ZM8 12.6H16" ${S} />`,
   }),
   buildIconFromRecipe({
@@ -273,6 +276,7 @@ const HOME_OFFICE_BUILDINGS: IconDefinition[] = [
     purpose: "Industrial facility or build pipeline",
     hue: "slate",
     body: "M3.4 11.4L9.2 8.2V11.4L15 8.2V11.4L16.4 4.2H19.8L20.6 19.8H3.4V11.4Z",
+    detail: '<path d="M7.6 15.6H9.6M12.4 15.6H14.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />',
     outline: `<path d="M3.6 11.4L9.2 8.2V11.4L14.8 8.2V11.4L16.4 4.4H19.6L20.4 19.8H3.6V11.4Z" ${S} /><path d="M7.6 15.6H9.6M12.4 15.6H14.4" ${S} />`,
   }),
   buildIconFromRecipe({
@@ -316,6 +320,7 @@ const HOME_OFFICE_BUILDINGS: IconDefinition[] = [
     purpose: "Hotel stay, bedroom, or sleep mode",
     hue: "indigo",
     body: pillHolePath(3.2, 11, 17.6, 5.4, 2),
+    secondary: '<path d="M3.4 7.6V19.2M20.6 12.6V19.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /><circle cx="7.4" cy="9.4" r="1.5" fill="currentColor" />',
     outline: `<path d="M3.4 7.6V19.2M20.6 12.6V19.2M3.4 16H20.6M3.4 11.2H18.4C19.6 11.2 20.6 12.2 20.6 13.4V16" ${S} /><circle cx="7.4" cy="9.8" r="1.4" ${S} />`,
   }),
   buildIconFromRecipe({

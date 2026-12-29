@@ -211,7 +211,7 @@ const RAW_FILES_MEDIA_ICONS: LegacyIcon4[] = [
     variants: {
       solid: `<path d="M9.6 14.4L14.4 9.6" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" /><path d="M13 6.2L14.2 5A4.2 4.2 0 0 1 20.1 10.9L18.2 12.8" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" /><path d="M11 17.8L9.8 19A4.2 4.2 0 0 1 3.9 13.1L5.8 11.2" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" />`,
       hybrid: `<path d="M9.6 14.4L14.4 9.6" stroke="currentColor" stroke-opacity="0.34" stroke-width="2.7" stroke-linecap="round" /><path d="M13 6.2L14.2 5A4.2 4.2 0 0 1 20.1 10.9L18.2 12.8" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" /><path d="M11 17.8L9.8 19A4.2 4.2 0 0 1 3.9 13.1L5.8 11.2" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" />`,
-      bulk: `<rect x="3" y="3" width="18" height="18" rx="6" fill="currentColor" fill-opacity="0.30" /><path d="M12.6 7.8L13.5 6.9A3 3 0 0 1 17.7 11.1L16.3 12.5M11.4 16.2L10.5 17.1A3 3 0 0 1 6.3 12.9L7.7 11.5M10 14L14 10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />`,
+      bulk: `<path d="M13 6.2L14.2 5A4.2 4.2 0 0 1 20.1 10.9L18.2 12.8M11 17.8L9.8 19A4.2 4.2 0 0 1 3.9 13.1L5.8 11.2M9.6 14.4L14.4 9.6" fill="none" stroke="currentColor" stroke-opacity="0.30" stroke-width="5" stroke-linecap="round" /><path d="M13 6.2L14.2 5A4.2 4.2 0 0 1 20.1 10.9L18.2 12.8M11 17.8L9.8 19A4.2 4.2 0 0 1 3.9 13.1L5.8 11.2M9.6 14.4L14.4 9.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />`,
       line: `<path d="M13.2 6L14.3 4.9A4 4 0 0 1 19.9 10.5L18.1 12.3" ${S} /><path d="M10.8 18L9.7 19.1A4 4 0 0 1 4.1 13.5L5.9 11.7" ${S} /><path d="M9.8 14.2L14.2 9.8" ${S} />`,
     },
   },
@@ -225,7 +225,7 @@ const RAW_FILES_MEDIA_ICONS: LegacyIcon4[] = [
     variants: {
       solid: `<path d="M19.2 11.6L11.8 19A5.1 5.1 0 0 1 4.6 11.8L12.6 3.8A3.3 3.3 0 0 1 17.3 8.5L9.4 16.4A1.5 1.5 0 0 1 7.2 14.2L14.3 7.1" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />`,
       hybrid: `<path d="M14.3 7.1L7.2 14.2A1.5 1.5 0 0 0 9.4 16.4L17.3 8.5" fill="none" stroke="currentColor" stroke-opacity="0.34" stroke-width="2.5" stroke-linecap="round" /><path d="M19.2 11.6L11.8 19A5.1 5.1 0 0 1 4.6 11.8L12.6 3.8A3.3 3.3 0 0 1 17.3 8.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />`,
-      bulk: `<rect x="3" y="3" width="18" height="18" rx="6" fill="currentColor" fill-opacity="0.30" /><path d="M17.2 11.4L11.4 17.2A3.7 3.7 0 0 1 6.2 12L12.2 6A2.3 2.3 0 0 1 15.5 9.3L9.6 15.2A1 1 0 0 1 8.2 13.8L13.5 8.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />`,
+      bulk: `<path d="M19.2 11.6L11.8 19A5.1 5.1 0 0 1 4.6 11.8L12.6 3.8A3.3 3.3 0 0 1 17.3 8.5L9.4 16.4A1.5 1.5 0 0 1 7.2 14.2L14.3 7.1" fill="none" stroke="currentColor" stroke-opacity="0.30" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M19.2 11.6L11.8 19A5.1 5.1 0 0 1 4.6 11.8L12.6 3.8A3.3 3.3 0 0 1 17.3 8.5L9.4 16.4A1.5 1.5 0 0 1 7.2 14.2L14.3 7.1" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />`,
       line: `<path d="M18.8 11.8L11.8 18.8A4.8 4.8 0 0 1 5 12L12.8 4.2A3.1 3.1 0 0 1 17.2 8.6L9.6 16.2A1.4 1.4 0 0 1 7.6 14.2L14 7.8" ${S} />`,
     },
   },
