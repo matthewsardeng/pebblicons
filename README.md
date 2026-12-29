@@ -3,11 +3,10 @@
 </p>
 
 <p align="center">
-  <a href="#preview">Preview</a> &nbsp;&middot;&nbsp;
-  <a href="#quick-start">Quick start</a> &nbsp;&middot;&nbsp;
-  <a href="#cli-usage">CLI usage</a> &nbsp;&middot;&nbsp;
-  <a href="./docs/storyboard/STORYBOARD.md">Storyboard</a> &nbsp;&middot;&nbsp;
-  <a href="./CONTRIBUTING.md">Contributing</a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Quick%20Start-0B7A6E?style=flat&logo=vite&logoColor=white" alt="Quick Start" /></a>
+  <a href="#cli-usage"><img src="https://img.shields.io/badge/CLI%20Usage-161616?style=flat&logo=gnubash&logoColor=white" alt="CLI Usage" /></a>
+  <a href="./docs/storyboard/STORYBOARD.md"><img src="https://img.shields.io/badge/Storyboard-3F3F3C?style=flat&logo=figma&logoColor=white" alt="Storyboard" /></a>
+  <a href="./CONTRIBUTING.md"><img src="https://img.shields.io/badge/Contributing-595854?style=flat&logo=opensourceinitiative&logoColor=white" alt="Contributing" /></a>
 </p>
 
 Pebblicons is an open-source library of **1,150+ rounded icons** where every icon ships in **six matched styles** (`Line`, `Solid`, `Two-tone`, `Colour`, `Hybrid`, and `Bulk`). Swap styles across navigation, badges, empty states, and vibrant accents without mixing incompatible icon packs.
@@ -22,14 +21,47 @@ See the [Visual Storyboard (v0.2)](./docs/storyboard/STORYBOARD.md) for all 5 hi
 
 ## Six synchronized styles
 
-| Style | Visual weight | Best for |
-| :--- | :--- | :--- |
-| `Line` | Clean rounded outline (`1.25px` to `2.25px`) | Default UI navigation, forms, airy layouts |
-| `Solid` | Filled silhouette with ink-trap cutouts | Compact `16px` badges, dense tables, primary actions |
-| `Two-tone` | Soft translucent fill with rounded outline | Balanced depth on light and dark cards |
-| `Colour` | Multi-shade semantic colour palette | Feature cards, onboarding, expressive categories |
-| `Hybrid` | Solid body with soft tonal accent | Active navigation items, dual-theme contrast |
-| `Bulk` | Tonal base with solid focal shape | Empty states, soft button groups, muted cues |
+<table>
+  <thead>
+    <tr>
+      <th width="180" align="left">Style</th>
+      <th width="500" align="left">Visual weight</th>
+      <th width="580" align="left">Best for</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>Line</code></td>
+      <td>Clean rounded outline (<code>1.25px</code> to <code>2.25px</code>)</td>
+      <td>Default UI navigation, forms, airy layouts</td>
+    </tr>
+    <tr>
+      <td><code>Solid</code></td>
+      <td>Filled silhouette with ink-trap cutouts</td>
+      <td>Compact <code>16px</code> badges, dense tables, primary actions</td>
+    </tr>
+    <tr>
+      <td><code>Two-tone</code></td>
+      <td>Soft translucent fill with rounded outline</td>
+      <td>Balanced depth on light and dark cards</td>
+    </tr>
+    <tr>
+      <td><code>Colour</code></td>
+      <td>Multi-shade semantic colour palette</td>
+      <td>Feature cards, onboarding, expressive categories</td>
+    </tr>
+    <tr>
+      <td><code>Hybrid</code></td>
+      <td>Solid body with soft tonal accent</td>
+      <td>Active navigation items, dual-theme contrast</td>
+    </tr>
+    <tr>
+      <td><code>Bulk</code></td>
+      <td>Tonal base with solid focal shape</td>
+      <td>Empty states, soft button groups, muted cues</td>
+    </tr>
+  </tbody>
+</table>
 
 ## What you get
 
